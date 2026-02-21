@@ -11,7 +11,7 @@ import { CARDS } from "./cards";
  */
 
 // Helper: merge base card data with detail extensions
-function extend(slug: string, detail: Omit<CardDetail, keyof typeof CARDS[0]>): CardDetail | null {
+function extend(slug: string, detail: Partial<CardDetail>): CardDetail | null {
   const base = CARDS.find((c) => c.slug === slug);
   if (!base) return null;
   return { ...base, ...detail } as CardDetail;
@@ -22,6 +22,8 @@ export const CARD_DETAILS: Record<string, CardDetail> = Object.fromEntries(
     // ─── HDFC INFINIA METAL ──────────────────────────────────
     extend("hdfc-infinia-metal", {
       tagline: "India's most rewarding credit card — if you can get it.",
+      image_url: "/cards/hdfc-infinia-metal.png",
+      apply_url: "https://www.hdfcbank.com/personal/pay/cards/credit-cards/infinia-metal-credit-card",
       reward_type: "points",
       reward_currency_name: "Reward Points",
       point_value_inr: 1,
@@ -81,6 +83,8 @@ export const CARD_DETAILS: Record<string, CardDetail> = Object.fromEntries(
     // ─── SBI CASHBACK ────────────────────────────────────────
     extend("sbi-cashback", {
       tagline: "5% on everything online — the easiest cashback card in India.",
+      image_url: "/cards/sbi-cashback.png",
+      apply_url: "https://www.sbicard.com/en/personal/credit-cards/cashback/sbi-card-cashback.page",
       reward_type: "cashback",
       min_income: 600000,
       fuel_surcharge_waiver: "1% surcharge waived up to ₹250/month",
@@ -132,6 +136,8 @@ export const CARD_DETAILS: Record<string, CardDetail> = Object.fromEntries(
 
     // ─── ICICI AMAZON PAY ────────────────────────────────────
     extend("icici-amazon-pay", {
+      image_url: "/cards/icici-amazon-pay.png",
+      apply_url: "https://www.icicibank.com/card/credit-cards/amazon-pay-credit-card",
       tagline: "India's most popular lifetime-free card — 3% on Amazon, 2% everywhere.",
       reward_type: "cashback",
       min_income: 300000,
@@ -180,6 +186,8 @@ export const CARD_DETAILS: Record<string, CardDetail> = Object.fromEntries(
 
     // ─── AXIS ACE ────────────────────────────────────────────
     extend("axis-ace", {
+      image_url: "/cards/axis-ace.png",
+      apply_url: "https://www.axisbank.com/retail/cards/credit-card/ace-credit-card",
       tagline: "5% on bills, 4% on food delivery — the everyday utility card.",
       reward_type: "cashback",
       min_income: 600000,
@@ -231,6 +239,8 @@ export const CARD_DETAILS: Record<string, CardDetail> = Object.fromEntries(
 
     // ─── HDFC SWIGGY ─────────────────────────────────────────
     extend("hdfc-swiggy", {
+      image_url: "/cards/hdfc-swiggy.png",
+      apply_url: "https://www.hdfcbank.com/personal/pay/cards/credit-cards/swiggy-hdfc-bank-credit-card",
       tagline: "10% on Swiggy — the only card food delivery addicts need.",
       reward_type: "cashback",
       min_income: 400000,
@@ -279,6 +289,8 @@ export const CARD_DETAILS: Record<string, CardDetail> = Object.fromEntries(
 
     // ─── IDFC FIRST WEALTH ───────────────────────────────────
     extend("idfc-first-wealth", {
+      image_url: "/cards/idfc-first-wealth.png",
+      apply_url: "https://www.idfcfirstbank.com/credit-card/wealth",
       tagline: "2% on everything, zero annual fee — the best LTF card in India.",
       reward_type: "points",
       reward_currency_name: "Reward Points",
@@ -330,6 +342,8 @@ export const CARD_DETAILS: Record<string, CardDetail> = Object.fromEntries(
 
     // ─── SCAPIA ──────────────────────────────────────────────
     extend("scapia-federal", {
+      image_url: "/cards/scapia.png",
+      apply_url: "https://scapia.com",
       tagline: "2% on all spends as travel coins — the modern traveler's LTF card.",
       reward_type: "coins",
       reward_currency_name: "Scapia Coins",

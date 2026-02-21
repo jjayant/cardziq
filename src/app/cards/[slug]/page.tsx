@@ -10,6 +10,8 @@ interface PageProps {
   params: { slug: string };
 }
 
+export const dynamic = "force-dynamic";
+
 export async function generateStaticParams() {
   return getAllDetailSlugs().map((slug) => ({ slug }));
 }
@@ -58,14 +60,48 @@ export default function CardPage({ params }: PageProps) {
         </nav>
 
         {/* Header */}
-        <div className="mb-10">
-          <div className="flex items-center gap-3 mb-2 flex-wrap">
-            <span className="text-sm font-medium text-ink-muted">{card.bank_name}</span>
-            <span className="text-xs font-semibold py-1 px-2.5 rounded bg-surface border border-border text-ink-muted uppercase tracking-wide">{card.tier}</span>
-            <span className="text-xs font-medium py-1 px-2.5 rounded bg-surface border border-border text-ink-muted">{card.network}</span>
+        <div className="mb-10 md:flex md:gap-10 md:items-start">
+          {/* Card Image */}
+          {card.image_url && (
+            <div className="mb-6 md:mb-0 md:flex-shrink-0">
+              <div className="w-64 h-40 rounded-xl overflow-hidden bg-gradient-to-br from-gray-800 to-gray-900 shadow-lg flex items-center justify-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={card.image_url}
+                  alt={`${card.bank_name} ${card.name}`}
+                  className="w-56 h-auto object-contain drop-shadow-lg"
+                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                />
+              </div>
+            </div>
+          )}
+
+          <div className="flex-1">
+            <div className="flex items-center gap-3 mb-2 flex-wrap">
+              <span className="text-sm font-medium text-ink-muted">{card.bank_name}</span>
+              <span className="text-xs font-semibold py-1 px-2.5 rounded bg-surface border border-border text-ink-muted uppercase tracking-wide">{card.tier}</span>
+              <span className="text-xs font-medium py-1 px-2.5 rounded bg-surface border border-border text-ink-muted">{card.network}</span>
+            </div>
+            <h1 className="text-3xl md:text-4xl font-bold text-ink tracking-tight mb-2">{card.name}</h1>
+            {card.tagline && <p className="text-lg text-ink-muted max-w-[560px] mb-4">{card.tagline}</p>}
+
+            {/* Apply Button */}
+            {card.apply_url && (
+              <a
+                href={card.apply_url}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="inline-flex items-center gap-2 py-3 px-6 bg-brand text-white font-semibold rounded-lg text-base no-underline hover:bg-brand-hover transition-colors shadow-sm"
+              >
+                Apply Now
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+            )}
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-ink tracking-tight mb-2">{card.name}</h1>
-          {card.tagline && <p className="text-lg text-ink-muted max-w-[560px]">{card.tagline}</p>}
         </div>
 
         {/* Quick Stats */}
@@ -210,6 +246,28 @@ export default function CardPage({ params }: PageProps) {
           </div>
         </div>
       </main>
+
+      {/* Sticky Apply Bar */}
+      {card.apply_url && (
+        <div className="sticky bottom-0 bg-white border-t border-border py-3 px-6 shadow-lg z-40">
+          <div className="max-w-content mx-auto flex items-center justify-between">
+            <div>
+              <span className="text-base font-semibold text-ink">{card.name}</span>
+              <span className="text-sm text-ink-muted ml-2">
+                {card.annual_fee === 0 ? "Lifetime Free" : `₹${card.annual_fee}/yr`}
+              </span>
+            </div>
+            <a
+              href={card.apply_url}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="py-2.5 px-6 bg-brand text-white font-semibold rounded-lg text-sm no-underline hover:bg-brand-hover transition-colors"
+            >
+              Apply Now →
+            </a>
+          </div>
+        </div>
+      )}
 
       <footer className="bg-white border-t border-border py-8 px-6">
         <div className="max-w-content mx-auto flex flex-col md:flex-row items-center justify-between gap-3">

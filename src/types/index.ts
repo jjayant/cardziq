@@ -72,6 +72,7 @@ export interface CardWithRewards extends Card {
 // Extended detail for individual card pages
 export interface CardDetail extends CardWithRewards {
   tagline?: string;
+  image_url?: string;            // path to card image in /public/cards/
   min_income?: number;          // annual income requirement
   min_age?: number;
   max_age?: number;
@@ -91,7 +92,7 @@ export interface CardDetail extends CardWithRewards {
   cons: string[];
   best_for: string[];           // e.g. "Heavy online shoppers", "Frequent flyers"
   ideal_monthly_spend?: string; // e.g. "₹30,000 – ₹80,000"
-  apply_url?: string;
+  apply_url?: string;           // affiliate link for card application
   bank_page_url?: string;       // official bank product page
   last_verified?: string;       // ISO date when data was last checked
   verdict?: string;             // 2-3 line summary opinion

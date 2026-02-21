@@ -3,15 +3,17 @@ import Simulator from "@/components/simulator/Simulator";
 import WaitlistForm from "@/components/layout/WaitlistForm";
 import DevalBanner from "@/components/cards/DevalBanner";
 
+export const dynamic = "force-dynamic";
+
 const FEATURED_CARDS = [
-  { bank: "HDFC Bank", name: "Infinia Metal", rate: "3.3%", category: "All spends", slug: "hdfc-infinia-metal", color: "from-gray-800 to-gray-900" },
-  { bank: "SBI Card", name: "Cashback", rate: "5%", category: "Online", slug: "sbi-cashback", color: "from-blue-700 to-blue-900" },
-  { bank: "Axis Bank", name: "Atlas Credit Card", rate: "2%", category: "EDGE Miles", slug: "axis-atlas", color: "from-purple-700 to-purple-900" },
-  { bank: "HSBC India", name: "Live+ Credit Card", rate: "10%", category: "Food & Grocery", slug: "hsbc-live-plus", color: "from-red-600 to-red-800" },
-  { bank: "HDFC Bank", name: "Swiggy HDFC Card", rate: "10%", category: "Swiggy", slug: "hdfc-swiggy", color: "from-orange-500 to-orange-700" },
-  { bank: "Axis Bank", name: "Airtel Axis Card", rate: "25%", category: "Airtel bills", slug: "axis-airtel", color: "from-red-500 to-red-700" },
-  { bank: "Yes Bank", name: "Kiwi Credit Card", rate: "2%", category: "UPI", slug: "yes-kiwi", color: "from-green-600 to-green-800" },
-  { bank: "ICICI Bank", name: "Amazon Pay Card", rate: "5%", category: "Amazon (Prime)", slug: "icici-amazon-pay", color: "from-gray-700 to-gray-900" },
+  { bank: "HDFC Bank", name: "Infinia Metal", rate: "3.3%", category: "All spends", slug: "hdfc-infinia-metal", color: "from-gray-800 to-gray-900", image: "/cards/hdfc-infinia-metal.png" },
+  { bank: "SBI Card", name: "Cashback", rate: "5%", category: "Online", slug: "sbi-cashback", color: "from-blue-700 to-blue-900", image: "/cards/sbi-cashback.png" },
+  { bank: "Axis Bank", name: "Atlas Credit Card", rate: "2%", category: "EDGE Miles", slug: "axis-atlas", color: "from-purple-700 to-purple-900", image: "/cards/axis-atlas.png" },
+  { bank: "HSBC India", name: "Live+ Credit Card", rate: "10%", category: "Food & Grocery", slug: "hsbc-live-plus", color: "from-red-600 to-red-800", image: "/cards/hsbc-live-plus.png" },
+  { bank: "HDFC Bank", name: "Swiggy HDFC Card", rate: "10%", category: "Swiggy", slug: "hdfc-swiggy", color: "from-orange-500 to-orange-700", image: "/cards/hdfc-swiggy.png" },
+  { bank: "Axis Bank", name: "Airtel Axis Card", rate: "25%", category: "Airtel bills", slug: "axis-airtel", color: "from-red-500 to-red-700", image: "/cards/axis-airtel.png" },
+  { bank: "Yes Bank", name: "Kiwi Credit Card", rate: "2%", category: "UPI", slug: "yes-kiwi", color: "from-green-600 to-green-800", image: "/cards/yes-kiwi.png" },
+  { bank: "ICICI Bank", name: "Amazon Pay Card", rate: "5%", category: "Amazon (Prime)", slug: "icici-amazon-pay", color: "from-gray-700 to-gray-900", image: "/cards/icici-amazon-pay.png" },
 ];
 
 export default function Home() {
@@ -105,8 +107,14 @@ export default function Home() {
                 href={`/cards/${card.slug}`}
                 className="block border border-border rounded-xl overflow-hidden hover:shadow-md transition-shadow no-underline group"
               >
-                <div className={`h-28 bg-gradient-to-br ${card.color} flex items-end p-4`}>
-                  <div className="w-10 h-7 bg-amber-300/80 rounded-sm" />
+                <div className={`h-36 bg-gradient-to-br ${card.color} relative flex items-center justify-center p-4`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={card.image}
+                    alt={`${card.bank} ${card.name}`}
+                    className="h-24 w-auto object-contain drop-shadow-lg"
+                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                  />
                 </div>
                 <div className="p-4">
                   <p className="text-xs font-semibold text-ink-muted uppercase tracking-wide">{card.bank}</p>
