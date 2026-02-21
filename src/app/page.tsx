@@ -108,12 +108,10 @@ export default function Home() {
                 className="block border border-border rounded-xl overflow-hidden hover:shadow-md transition-shadow no-underline group"
               >
                 <div className={`h-36 bg-gradient-to-br ${card.color} relative flex items-center justify-center p-4`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <CardImage
                     src={card.image}
-                    alt={`${card.bank} ${card.name}`}
-                    className="h-24 w-auto object-contain drop-shadow-lg"
-                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+  alt={`${card.bank} ${card.name}`}
+  className="h-24 w-auto object-contain drop-shadow-lg"
                   />
                 </div>
                 <div className="p-4">

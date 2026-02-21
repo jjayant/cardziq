@@ -5,6 +5,7 @@ import { CATEGORY_META, CORE_CATEGORIES } from "@/types";
 import { formatINRFull } from "@/lib/simulator";
 import Navbar from "@/components/layout/Navbar";
 import CardSimulator from "@/components/cards/CardSimulator";
+import CardImage from "@/components/cards/CardImage";
 
 interface PageProps {
   params: { slug: string };
@@ -66,12 +67,11 @@ export default function CardPage({ params }: PageProps) {
             <div className="mb-6 md:mb-0 md:flex-shrink-0">
               <div className="w-64 h-40 rounded-xl overflow-hidden bg-gradient-to-br from-gray-800 to-gray-900 shadow-lg flex items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={card.image_url}
-                  alt={`${card.bank_name} ${card.name}`}
-                  className="w-56 h-auto object-contain drop-shadow-lg"
-                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                />
+               <CardImage
+  src={card.image_url}
+  alt={`${card.bank_name} ${card.name}`}
+  className="w-56 h-auto object-contain drop-shadow-lg"
+/>
               </div>
             </div>
           )}
