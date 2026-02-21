@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Fonts loaded via next/font in layout.tsx ─────── */
+
+/* ─── Base Overrides ──────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white text-ink;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-amber outline-offset-2 rounded-sm;
+  }
+
+  /* Hide number input spinners */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* ─── Custom Slider Styles ────────────────────────────────── */
+@layer components {
+  .spend-slider {
+    @apply w-full h-1 appearance-none bg-rule rounded-full outline-none cursor-pointer;
+    margin-top: 6px;
+  }
+  .spend-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    @apply w-4 h-4 rounded-full bg-amber cursor-pointer;
+    box-shadow: 0 1px 4px rgba(212, 121, 58, 0.3);
+    transition: transform 0.15s;
+  }
+  .spend-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+  }
+  .spend-slider::-moz-range-thumb {
+    @apply w-4 h-4 rounded-full bg-amber cursor-pointer border-none;
+  }
+
+  /* Paper grain texture overlay */
+  .paper-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}
+
+/* ─── Animations ──────────────────────────────────────────── */
+@layer utilities {
+  .animate-stagger-1 { animation-delay: 0.05s; }
+  .animate-stagger-2 { animation-delay: 0.12s; }
+  .animate-stagger-3 { animation-delay: 0.18s; }
+  .animate-stagger-4 { animation-delay: 0.25s; }
+}
