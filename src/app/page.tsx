@@ -2,21 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import Simulator from "@/components/simulator/Simulator";
 import WaitlistForm from "@/components/layout/WaitlistForm";
 import DevalBanner from "@/components/cards/DevalBanner";
-import CardImage from "@/components/cards/CardImage";
-
-
-//export const dynamic = "force-dynamic";
-
-const FEATURED_CARDS = [
-  { bank: "HDFC Bank", name: "Infinia Metal", rate: "3.3%", category: "All spends", slug: "hdfc-infinia-metal", color: "from-gray-800 to-gray-900", image: "/cards/hdfc-infinia-metal.png" },
-  { bank: "SBI Card", name: "Cashback", rate: "5%", category: "Online", slug: "sbi-cashback", color: "from-blue-700 to-blue-900", image: "/cards/sbi-cashback.png" },
-  { bank: "Axis Bank", name: "Atlas Credit Card", rate: "2%", category: "EDGE Miles", slug: "axis-atlas", color: "from-purple-700 to-purple-900", image: "/cards/axis-atlas.png" },
-  { bank: "HSBC India", name: "Live+ Credit Card", rate: "10%", category: "Food & Grocery", slug: "hsbc-live-plus", color: "from-red-600 to-red-800", image: "/cards/hsbc-live-plus.png" },
-  { bank: "HDFC Bank", name: "Swiggy HDFC Card", rate: "10%", category: "Swiggy", slug: "hdfc-swiggy", color: "from-orange-500 to-orange-700", image: "/cards/hdfc-swiggy.png" },
-  { bank: "Axis Bank", name: "Airtel Axis Card", rate: "25%", category: "Airtel bills", slug: "axis-airtel", color: "from-red-500 to-red-700", image: "/cards/axis-airtel.png" },
-  { bank: "Yes Bank", name: "Kiwi Credit Card", rate: "2%", category: "UPI", slug: "yes-kiwi", color: "from-green-600 to-green-800", image: "/cards/yes-kiwi.png" },
-  { bank: "ICICI Bank", name: "Amazon Pay Card", rate: "5%", category: "Amazon (Prime)", slug: "icici-amazon-pay", color: "from-gray-700 to-gray-900", image: "/cards/icici-amazon-pay.png" },
-];
+import CardListing from "@/components/cards/CardListing";
 
 export default function Home() {
   return (
@@ -94,37 +80,18 @@ export default function Home() {
       {/* Devaluation Banner */}
       <DevalBanner />
 
-      {/* Card Database */}
-      <section className="bg-white py-16 px-6" id="cards">
+      {/* Card Database — FinlyWealth Style */}
+      <section className="bg-surface border-y border-border py-16 px-6" id="cards">
         <div className="max-w-content mx-auto">
           <p className="text-xs font-semibold tracking-widest uppercase text-brand mb-2">Cards in our database</p>
-          <h2 className="text-3xl font-bold text-ink tracking-tight mb-8">
+          <h2 className="text-3xl font-bold text-ink tracking-tight mb-2">
             Every card that matters, ranked by your life.
           </h2>
+          <p className="text-base text-ink-muted mb-8">
+            7 cards with detailed reviews · Click any tab to explore details, rewards, and pros &amp; cons.
+          </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {FEATURED_CARDS.map((card) => (
-              <a
-                key={card.slug}
-                href={`/cards/${card.slug}`}
-                className="block border border-border rounded-xl overflow-hidden hover:shadow-md transition-shadow no-underline group"
-              >
-                <div className={`h-36 bg-gradient-to-br ${card.color} relative flex items-center justify-center p-4`}>
-                  <CardImage
-                    src={card.image}
-  alt={`${card.bank} ${card.name}`}
-  className="h-24 w-auto object-contain drop-shadow-lg"
-                  />
-                </div>
-                <div className="p-4">
-                  <p className="text-xs font-semibold text-ink-muted uppercase tracking-wide">{card.bank}</p>
-                  <p className="text-base font-semibold text-ink mt-0.5 group-hover:text-brand transition-colors">{card.name}</p>
-                  <p className="text-xl font-bold text-brand mt-2">{card.rate}</p>
-                  <p className="text-sm text-ink-muted">{card.category}</p>
-                </div>
-              </a>
-            ))}
-          </div>
+          <CardListing />
         </div>
       </section>
 
@@ -134,9 +101,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-white border-t border-border py-8 px-6">
         <div className="max-w-content mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
-          <div className="text-lg font-bold text-ink">
-            CardzIQ
-          </div>
+          <div className="text-lg font-bold text-ink">CardzIQ</div>
           <div className="text-sm text-ink-light">© 2026 CardzIQ. Built for India.</div>
         </div>
       </footer>
