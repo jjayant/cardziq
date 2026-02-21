@@ -2,6 +2,8 @@ import Navbar from "@/components/layout/Navbar";
 import Simulator from "@/components/simulator/Simulator";
 import WaitlistForm from "@/components/layout/WaitlistForm";
 import DevalBanner from "@/components/cards/DevalBanner";
+import CardImage from "@/components/cards/CardImage";
+
 
 //export const dynamic = "force-dynamic";
 
