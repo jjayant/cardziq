@@ -10,24 +10,20 @@ export default function WaitlistForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-
     try {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
-
       if (!res.ok) {
         const data = await res.json();
         if (res.status === 409) {
-          // Already on waitlist — still show success
           setSubmitted(true);
           return;
         }
         throw new Error(data.error || "Signup failed");
       }
-
       setSubmitted(true);
     } catch (err) {
       console.error("Waitlist error:", err);
@@ -38,52 +34,50 @@ export default function WaitlistForm() {
   };
 
   return (
-    <section className="bg-ink py-20 md:py-24 px-5 md:px-12 text-center" id="waitlist">
-      <div className="max-w-[560px] mx-auto">
-        <div className="text-[11px] font-semibold tracking-[1.8px] uppercase text-amber mb-5">
-          Early Access
-        </div>
-        <h2 className="font-serif text-3xl md:text-5xl font-bold tracking-tight text-white mb-4 leading-tight">
+    <section className="bg-surface border-t border-border py-20 px-6" id="waitlist">
+      <div className="max-w-[540px] mx-auto text-center">
+        <p className="text-xs font-semibold tracking-widest uppercase text-brand mb-3">Early Access</p>
+        <h2 className="text-3xl md:text-4xl font-bold text-ink mb-3 tracking-tight">
           Be first to know when CardzIQ launches.
         </h2>
-        <p className="text-[15px] font-light text-white/55 mb-10 leading-relaxed">
-          Join 200+ people already on the waitlist. Free tier available at launch — no credit card required.
+        <p className="text-base text-ink-muted mb-8">
+          Join 200+ people already on the waitlist. Free tier at launch — no credit card required.
         </p>
 
         {!submitted ? (
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5 max-w-[420px] mx-auto">
+          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-[440px] mx-auto">
             <input
               type="email"
               value={email}
-              onChange={e => setEmail(e.target.value)}
-              placeholder="your@email.com"
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@email.com"
               required
               disabled={loading}
-              className="flex-1 py-3.5 px-4 border-[1.5px] border-white/12 rounded-lg bg-white/5 text-white font-sans text-sm placeholder:text-white/30 focus:outline-none focus:border-amber transition-colors"
+              className="flex-1 py-3 px-4 border border-border rounded-lg bg-white text-base text-ink placeholder:text-ink-light focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/20 transition-all"
               aria-label="Email address for waitlist"
             />
             <button
               type="submit"
               disabled={loading}
-              className="py-3.5 px-5 bg-amber text-white border-none rounded-lg font-sans text-sm font-medium cursor-pointer whitespace-nowrap hover:bg-amber-hover hover:-translate-y-px transition-all disabled:opacity-70"
+              className="py-3 px-6 bg-brand text-white border-none rounded-lg text-base font-semibold cursor-pointer whitespace-nowrap hover:bg-brand-hover transition-colors disabled:opacity-60"
             >
               {loading ? "Joining..." : "Join Waitlist →"}
             </button>
           </form>
         ) : (
-          <div className="animate-fade-up">
-            <div className="inline-flex items-center gap-2 py-3.5 px-6 bg-green/20 text-green-light rounded-lg text-sm font-medium mb-3">
+          <div>
+            <div className="inline-flex items-center gap-2 py-3 px-6 bg-brand-light text-brand rounded-lg text-base font-medium mb-2">
               ✓ You&apos;re on the list
             </div>
-            <p className="text-sm text-white/40">
+            <p className="text-sm text-ink-muted">
               We&apos;ll email {email} when CardzIQ launches.
             </p>
           </div>
         )}
 
-        <div className="text-xs text-white/30 mt-4">
+        <p className="text-xs text-ink-light mt-4">
           {submitted ? "" : "No spam. Unsubscribe anytime."}
-        </div>
+        </p>
       </div>
     </section>
   );

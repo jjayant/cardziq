@@ -1,98 +1,118 @@
 "use client";
 
 import { useState } from "react";
-import { DEVALUATIONS, getDevaluedCardSummaries } from "@/data/devaluations";
-import { CardDevaluation } from "@/types";
+import { getDevaluedCardSummaries } from "@/data/devaluations";
+import { DEVALUATIONS } from "@/data/devaluations";
 import { formatINRFull } from "@/lib/simulator";
 
 const summaries = getDevaluedCardSummaries();
 
 const SEVERITY_COLORS: Record<string, string> = {
-  critical: "bg-red-100 text-red-700",
-  major: "bg-red-50 text-red-600",
-  moderate: "bg-yellow-50 text-yellow-700",
-  minor: "bg-green-bg text-green",
+  minor: "bg-yellow-50 text-yellow-700 border-yellow-200",
+  moderate: "bg-orange-50 text-orange-700 border-orange-200",
+  major: "bg-red-50 text-red-700 border-red-200",
+  critical: "bg-red-100 text-red-800 border-red-300",
 };
 
 export default function DevalBanner() {
-  const [modalCardId, setModalCardId] = useState<string | null>(null);
+  const [activeCardId, setActiveCardId] = useState<string | null>(null);
 
-  const modalDevals: CardDevaluation[] = modalCardId
-    ? DEVALUATIONS.filter(d => d.card_id === modalCardId)
+  const activeDevals = activeCardId
+    ? DEVALUATIONS.filter((d) => d.card_id === activeCardId)
     : [];
+  const activeSummary = summaries.find((s) => s.card_id === activeCardId);
 
   return (
     <>
-      <div className="max-w-[1100px] mx-auto mb-20 md:mb-24 px-5 md:px-12">
-        <div className="bg-amber-pale border border-amber/20 rounded-2xl p-7 md:p-10 grid grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-6 md:gap-10">
-          <div>
-            <h3 className="font-serif text-xl md:text-[22px] font-bold text-ink mb-2">
+      <section className="bg-surface border-y border-border py-16 px-6">
+        <div className="max-w-content mx-auto md:flex md:items-center md:gap-12">
+          <div className="md:w-1/3 mb-8 md:mb-0">
+            <h2 className="text-2xl md:text-3xl font-bold text-ink tracking-tight mb-3">
               10+ major devaluations in 2025 alone.
-            </h3>
-            <p className="text-sm font-light text-ink-2 leading-relaxed">
-              Is your card still worth its annual fee? CardzIQ tracks benefit changes across all major cards so your recommendations stay accurate — not based on last year&apos;s terms.
+            </h2>
+            <p className="text-base text-ink-muted leading-relaxed">
+              Is your card still worth its annual fee? CardzIQ tracks benefit changes across all major cards so your recommendations stay accurate.
             </p>
           </div>
-          <div className="flex gap-2 flex-wrap md:justify-end" role="list" aria-label="Cards with recent devaluations">
-            {summaries.map(s => (
+          <div className="md:w-2/3 flex flex-wrap gap-2">
+            {summaries.map((s) => (
               <button
                 key={s.card_id}
-                role="listitem"
-                onClick={() => setModalCardId(s.card_id)}
-                className="text-[11px] font-medium py-1.5 px-3 rounded-full bg-amber/10 text-amber border border-amber/25 whitespace-nowrap cursor-pointer hover:bg-amber hover:text-white hover:-translate-y-px transition-all"
+                onClick={() => setActiveCardId(s.card_id)}
+                className="text-sm font-medium py-2 px-4 rounded-lg border border-red-200 bg-red-50 text-red-700 cursor-pointer hover:bg-red-100 transition-colors"
               >
                 {s.card_name}
+                <span className="ml-1.5 text-xs opacity-70">-{formatINRFull(s.total_loss)}</span>
               </button>
             ))}
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Modal */}
-      {modalCardId && modalDevals.length > 0 && (
+      {activeCardId && activeSummary && (
         <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[200] flex items-center justify-center p-6 animate-fade-up"
-          onClick={() => setModalCardId(null)}
+          className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4"
+          onClick={() => setActiveCardId(null)}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="bg-white rounded-2xl p-8 max-w-[480px] w-full shadow-lg max-h-[80vh] overflow-y-auto animate-slide-up"
-            onClick={e => e.stopPropagation()}
+            className="bg-white rounded-xl max-w-[560px] w-full max-h-[80vh] overflow-y-auto shadow-lg"
+            onClick={(e) => e.stopPropagation()}
           >
-            <button
-              className="float-right bg-transparent border-none text-xl text-ink-3 cursor-pointer p-1 hover:text-ink"
-              onClick={() => setModalCardId(null)}
-              aria-label="Close modal"
-            >
-              ×
-            </button>
-            <h3 className="font-serif text-xl font-bold text-ink mb-1">
-              {modalDevals[0].card_name}
-            </h3>
-            <p className="text-[13px] text-ink-3 mb-5">
-              {modalDevals[0].bank_name} · {modalDevals.length} change{modalDevals.length > 1 ? "s" : ""} in 2025
-            </p>
-
-            {modalDevals.map(d => (
-              <div key={d.id} className="py-3.5 border-b border-rule last:border-b-0">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className={`text-[11px] font-semibold tracking-wide uppercase py-0.5 px-2 rounded ${SEVERITY_COLORS[d.severity] || "bg-gray-100 text-gray-600"}`}>
-                    {d.severity}
-                  </span>
-                  <span className="text-[11px] text-ink-3">{d.effective_date}</span>
-                </div>
-                <p className="text-[13px] text-ink-2 leading-relaxed mb-2">{d.description}</p>
-                <div className="flex items-center gap-3 flex-wrap mb-2">
-                  <span className="text-xs text-ink-3 line-through">{d.before_value}</span>
-                  <span className="text-ink-3">→</span>
-                  <span className="text-xs text-red-600 font-semibold">{d.after_value}</span>
-                </div>
-                <div className="font-mono text-[13px] font-medium text-red-600">
-                  Est. annual impact: {formatINRFull(d.estimated_annual_loss_inr)}
-                </div>
+            <div className="sticky top-0 bg-white border-b border-border px-6 py-4 flex items-center justify-between">
+              <div>
+                <h3 className="text-lg font-bold text-ink">{activeSummary.card_name}</h3>
+                <p className="text-sm text-ink-muted">{activeSummary.bank_name} · {activeSummary.change_count} changes</p>
               </div>
-            ))}
+              <button
+                onClick={() => setActiveCardId(null)}
+                className="p-2 text-ink-muted hover:text-ink cursor-pointer"
+                aria-label="Close"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="px-6 py-4 space-y-4">
+              {activeDevals.map((d) => (
+                <div key={d.id} className="border border-border rounded-lg p-4">
+                  <div className="flex items-start justify-between mb-2">
+                    <span className={`text-xs font-semibold py-1 px-2.5 rounded border ${SEVERITY_COLORS[d.severity]}`}>
+                      {d.severity}
+                    </span>
+                    <span className="text-xs text-ink-muted">
+                      {new Date(d.effective_date).toLocaleDateString("en-IN", { month: "short", year: "numeric" })}
+                    </span>
+                  </div>
+                  <p className="text-sm text-ink-body mb-3">{d.description}</p>
+                  <div className="flex gap-4 text-sm">
+                    <div>
+                      <span className="text-ink-muted">Before: </span>
+                      <span className="font-medium text-ink">{d.before_value}</span>
+                    </div>
+                    <span className="text-ink-light">→</span>
+                    <div>
+                      <span className="text-ink-muted">After: </span>
+                      <span className="font-medium text-red-600">{d.after_value}</span>
+                    </div>
+                  </div>
+                  <div className="mt-2 text-sm font-medium text-red-600">
+                    Estimated loss: {formatINRFull(d.estimated_annual_loss_inr)}/year
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="border-t border-border px-6 py-4 bg-surface rounded-b-xl">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-ink-muted">Total estimated annual impact</span>
+                <span className="text-lg font-bold text-red-600">-{formatINRFull(activeSummary.total_loss)}/yr</span>
+              </div>
+            </div>
           </div>
         </div>
       )}

@@ -9,57 +9,62 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        amber: {
-          DEFAULT: "#D4793A",
+        brand: {
+          DEFAULT: "#1B6B4A",       // deep green — trust, finance
+          light: "#E8F5EE",
+          hover: "#155A3D",
+          50: "#F0FAF5",
+        },
+        accent: {
+          DEFAULT: "#D4793A",       // amber for CTAs and highlights
           hover: "#C06A2E",
-          light: "#F5E6D8",
-          pale: "#FDF7F2",
+          light: "#FEF6F0",
         },
         ink: {
-          DEFAULT: "#111111",
-          2: "#3A3A3A",
-          3: "#7A7A7A",
+          DEFAULT: "#1A1A1A",       // near-black for headings
+          body: "#374151",          // dark gray for body text
+          muted: "#6B7280",         // medium gray for secondary
+          light: "#9CA3AF",         // light gray for captions
         },
-        rule: "#E8E4DF",
-        green: {
-          DEFAULT: "#1A5C3A",
-          bg: "#EAF4EE",
-          light: "#2E8B57",
-        },
-        bg: "#FAFAF8",
+        border: "#E5E7EB",         // standard gray border
+        surface: "#F9FAFB",        // off-white background
       },
       fontFamily: {
-        serif: ["Playfair Display", "Georgia", "serif"],
-        sans: ["DM Sans", "system-ui", "sans-serif"],
-        mono: ["DM Mono", "monospace"],
+        sans: [
+          "-apple-system", "BlinkMacSystemFont", "Segoe UI",
+          "Roboto", "Oxygen", "Ubuntu", "Cantarell",
+          "Fira Sans", "Droid Sans", "Helvetica Neue", "sans-serif",
+        ],
+        mono: [
+          "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono",
+          "Menlo", "Monaco", "Consolas", "monospace",
+        ],
+      },
+      fontSize: {
+        // Readable sizes — no tiny 10-11px text
+        xs: ["13px", "18px"],
+        sm: ["14px", "20px"],
+        base: ["16px", "26px"],
+        lg: ["18px", "28px"],
+        xl: ["20px", "30px"],
+        "2xl": ["24px", "32px"],
+        "3xl": ["30px", "38px"],
+        "4xl": ["36px", "44px"],
+        "5xl": ["48px", "56px"],
       },
       borderRadius: {
-        DEFAULT: "12px",
-        sm: "8px",
+        DEFAULT: "8px",
+        lg: "12px",
+        xl: "16px",
       },
       boxShadow: {
-        sm: "0 1px 3px rgba(0,0,0,0.06)",
-        md: "0 4px 20px rgba(0,0,0,0.08)",
-        lg: "0 8px 40px rgba(0,0,0,0.10)",
+        sm: "0 1px 2px rgba(0,0,0,0.05)",
+        DEFAULT: "0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06)",
+        md: "0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06)",
+        lg: "0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05)",
       },
-      animation: {
-        "fade-up": "fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) both",
-        "slide-up": "slideUp 0.6s cubic-bezier(0.16,1,0.3,1) both",
-        "float": "gentleFloat 6s ease-in-out infinite",
-      },
-      keyframes: {
-        fadeUp: {
-          from: { opacity: "0", transform: "translateY(16px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
-        slideUp: {
-          from: { opacity: "0", transform: "translateY(24px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
-        gentleFloat: {
-          "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
-          "50%": { transform: "translateY(-6px) rotate(0.5deg)" },
-        },
+      maxWidth: {
+        content: "1080px",
       },
     },
   },
