@@ -13,23 +13,23 @@ export async function POST(request: NextRequest) {
     const results = simulateAllCards(spend, topN);
 
     // In production, log to simulation_runs table:
-    // const { createServerClient } = await import("@/lib/supabase");
-    // const supabase = createServerClient();
-    // await supabase.from("simulation_runs").insert({
-    //   session_id: request.headers.get("x-session-id") || null,
-    //   spend_online: spend.online || 0,
-    //   spend_food: spend.food || 0,
-    //   spend_grocery: spend.grocery || 0,
-    //   spend_fuel: spend.fuel || 0,
-    //   spend_utilities: spend.utilities || 0,
-    //   spend_upi: spend.upi || 0,
-    //   result_card_1_id: results[0]?.card.id || null,
-    //   result_card_1_net: results[0]?.net_annual || null,
-    //   result_card_2_id: results[1]?.card.id || null,
-    //   result_card_2_net: results[1]?.net_annual || null,
-    //   result_card_3_id: results[2]?.card.id || null,
-    //   result_card_3_net: results[2]?.net_annual || null,
-    // });
+    const { createServerClient } = await import("@/lib/supabase");
+    const supabase = createServerClient();
+    await supabase.from("simulation_runs").insert({
+      session_id: request.headers.get("x-session-id") || null,
+      spend_online: spend.online || 0,
+      spend_food: spend.food || 0,
+      spend_grocery: spend.grocery || 0,
+      spend_fuel: spend.fuel || 0,
+      spend_utilities: spend.utilities || 0,
+      spend_upi: spend.upi || 0,
+      result_card_1_id: results[0]?.card.id || null,
+      result_card_1_net: results[0]?.net_annual || null,
+      result_card_2_id: results[1]?.card.id || null,
+      result_card_2_net: results[1]?.net_annual || null,
+      result_card_3_id: results[2]?.card.id || null,
+      result_card_3_net: results[2]?.net_annual || null,
+    });
 
     return NextResponse.json({
       results: results.map((r) => ({
