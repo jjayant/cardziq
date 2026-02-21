@@ -69,6 +69,34 @@ export interface CardWithRewards extends Card {
   note: string;
 }
 
+// Extended detail for individual card pages
+export interface CardDetail extends CardWithRewards {
+  tagline?: string;
+  min_income?: number;          // annual income requirement
+  min_age?: number;
+  max_age?: number;
+  reward_type: "cashback" | "points" | "miles" | "coins";
+  reward_currency_name?: string; // e.g. "EDGE MILES", "Reward Points", "NeuCoins"
+  point_value_inr?: number;     // value of 1 point in ₹
+  fuel_surcharge_waiver?: string;
+  lounge_access?: {
+    domestic_per_quarter?: number;
+    international_per_year?: number;
+    program?: string;           // e.g. "Priority Pass", "DreamFolks"
+  };
+  welcome_benefits?: string[];
+  key_benefits?: string[];
+  exclusions?: string[];        // what doesn't earn rewards
+  pros: string[];
+  cons: string[];
+  best_for: string[];           // e.g. "Heavy online shoppers", "Frequent flyers"
+  ideal_monthly_spend?: string; // e.g. "₹30,000 – ₹80,000"
+  apply_url?: string;
+  bank_page_url?: string;       // official bank product page
+  last_verified?: string;       // ISO date when data was last checked
+  verdict?: string;             // 2-3 line summary opinion
+}
+
 // ─── Spend Profile ───────────────────────────────────────────
 
 export const CORE_CATEGORIES: SpendCategory[] = [

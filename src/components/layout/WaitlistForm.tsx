@@ -12,20 +12,26 @@ export default function WaitlistForm() {
     setLoading(true);
 
     try {
-      // In production, this calls the Supabase waitlist_signups table
-      // For now, we just simulate the signup
-      await new Promise(resolve => setTimeout(resolve, 500));
+      const res = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
 
-      // TODO: Replace with actual Supabase insert
-      // const { error } = await supabase.from('waitlist_signups').insert({
-      //   email,
-      //   spend_profile: currentSpendProfile,
-      //   source: 'homepage',
-      // });
+      if (!res.ok) {
+        const data = await res.json();
+        if (res.status === 409) {
+          // Already on waitlist — still show success
+          setSubmitted(true);
+          return;
+        }
+        throw new Error(data.error || "Signup failed");
+      }
 
       setSubmitted(true);
-    } catch {
-      // Handle error
+    } catch (err) {
+      console.error("Waitlist error:", err);
+      alert("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
