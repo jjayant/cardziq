@@ -10,7 +10,7 @@ interface PageProps {
   params: { slug: string };
 }
 
-export const dynamic = "force-dynamic";
+//export const dynamic = "force-dynamic";
 
 export async function generateStaticParams() {
   return getAllDetailSlugs().map((slug) => ({ slug }));

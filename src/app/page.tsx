@@ -3,7 +3,7 @@ import Simulator from "@/components/simulator/Simulator";
 import WaitlistForm from "@/components/layout/WaitlistForm";
 import DevalBanner from "@/components/cards/DevalBanner";
 
-export const dynamic = "force-dynamic";
+//export const dynamic = "force-dynamic";
 
 const FEATURED_CARDS = [
   { bank: "HDFC Bank", name: "Infinia Metal", rate: "3.3%", category: "All spends", slug: "hdfc-infinia-metal", color: "from-gray-800 to-gray-900", image: "/cards/hdfc-infinia-metal.png" },
