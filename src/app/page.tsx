@@ -100,9 +100,16 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="bg-white border-t border-border py-8 px-6">
-        <div className="max-w-content mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
-          <div className="text-lg font-bold text-ink">CardzIQ</div>
-          <div className="text-sm text-ink-light">© 2026 CardzIQ. Built for India.</div>
+        <div className="max-w-content mx-auto">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-3 mb-4">
+            <div className="text-lg font-bold text-ink">CardzIQ</div>
+            <div className="text-sm text-ink-light">© 2026 CardzIQ. Built for India.</div>
+          </div>
+          <p className="text-xs text-ink-light text-center leading-relaxed max-w-[640px] mx-auto">
+            <strong>Disclosure:</strong> CardzIQ may earn a commission when you apply for a credit card through links on this site.
+            This does not affect our rankings or recommendations, which are based entirely on calculated reward values.
+            All card information is verified periodically but may change without notice — please confirm details on the issuer&apos;s website before applying.
+          </p>
         </div>
       </footer>
     </>

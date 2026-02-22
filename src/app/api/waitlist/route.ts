@@ -1,15 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 
-export async function GET() {
-  // Debug endpoint — remove after confirming it works
-  return NextResponse.json({
-    supabase_url_set: !!process.env.NEXT_PUBLIC_SUPABASE_URL,
-    supabase_url_preview: process.env.NEXT_PUBLIC_SUPABASE_URL?.substring(0, 30) + "...",
-    anon_key_set: !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-    service_key_set: !!process.env.SUPABASE_SERVICE_ROLE_KEY,
-  });
-}
-
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
