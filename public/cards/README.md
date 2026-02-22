@@ -16,7 +16,7 @@ Examples:
 - `public/cards/sbi-cashback.png`
 - `public/cards/icici-amazon-pay.png`
 - `public/cards/axis-ace.png`
-- `public/cardshdfc-swiggy/.png`
+- `public/cards/hdfc-swiggy.png`
 - `public/cards/idfc-first-wealth.png`
 - `public/cards/scapia.png`
 - `public/cards/axis-atlas.png`

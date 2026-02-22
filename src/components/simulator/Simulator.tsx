@@ -79,17 +79,17 @@ export default function Simulator() {
   return (
     <div>
       {/* Simulator Card */}
-      <div className="bg-white border border-border rounded-xl p-6 shadow-sm">
-        <h3 className="text-lg font-bold text-ink mb-1">Monthly Spend Calculator</h3>
-        <p className="text-sm text-ink-muted mb-5">Tell us what you spend — we&apos;ll find your best card.</p>
+      <div className="bg-white border border-border rounded-xl p-7 md:p-8 shadow-sm">
+        <h3 className="text-2xl font-bold text-ink mb-1.5">Monthly Spend Calculator</h3>
+        <p className="text-base text-ink-muted mb-6">Tell us what you spend — we&apos;ll find your best card.</p>
 
         {/* Presets */}
-        <div className="flex gap-2 flex-wrap mb-6">
+        <div className="flex gap-2.5 flex-wrap mb-7">
           {SPEND_PRESETS.map((p) => (
             <button
               key={p.key}
               onClick={() => applyPreset(p)}
-              className={`text-sm font-medium py-2 px-4 rounded-lg cursor-pointer transition-all border ${
+              className={`text-base font-medium py-2.5 px-5 rounded-lg cursor-pointer transition-all border ${
                 activePreset === p.key
                   ? "border-brand bg-brand text-white"
                   : "border-border bg-white text-ink-body hover:border-brand hover:text-brand"
@@ -101,26 +101,26 @@ export default function Simulator() {
         </div>
 
         {/* Spend Inputs */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-7">
           {CORE_CATEGORIES.map((cat) => {
             const meta = CATEGORY_META[cat];
             return (
               <div key={cat}>
-                <label className="text-sm font-medium text-ink mb-1.5 block">{meta.label}</label>
+                <label className="text-base font-medium text-ink mb-2 block">{meta.label}</label>
                 <div className="relative">
-                  <span className="absolute top-1/2 -translate-y-1/2 left-3 text-sm text-ink-muted pointer-events-none font-medium">₹</span>
+                  <span className="absolute top-1/2 -translate-y-1/2 left-4 text-base text-ink-muted pointer-events-none font-medium">₹</span>
                   <input
                     type="number"
                     value={spend[cat] || ""}
                     onChange={(e) => updateSpend(cat, parseInt(e.target.value) || 0)}
-                    className="w-full border border-border rounded-lg py-2.5 pr-3 pl-7 font-mono text-base text-ink bg-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/20 transition-all"
+                    className="w-full border border-border rounded-lg py-3 pr-4 pl-9 font-mono text-lg text-ink bg-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/20 transition-all"
                   />
                 </div>
-                <input type="range" min={0} max={meta.maxSlider} step={500} value={spend[cat]} onChange={(e) => updateSpend(cat, parseInt(e.target.value))} className="spend-slider mt-1" />
-                <div className="flex gap-1.5 mt-2">
+                <input type="range" min={0} max={meta.maxSlider} step={500} value={spend[cat]} onChange={(e) => updateSpend(cat, parseInt(e.target.value))} className="spend-slider mt-2" />
+                <div className="flex gap-2 mt-2.5">
                   {quickAmounts[cat].map((amt) => (
                     <button key={amt} onClick={() => updateSpend(cat, amt)}
-                      className={`text-xs py-1 px-2.5 rounded border cursor-pointer transition-all ${spend[cat] === amt ? "border-brand bg-brand-light text-brand font-medium" : "border-border bg-surface text-ink-muted hover:border-brand/40"}`}>
+                      className={`text-sm py-1.5 px-3 rounded border cursor-pointer transition-all ${spend[cat] === amt ? "border-brand bg-brand-light text-brand font-medium" : "border-border bg-surface text-ink-muted hover:border-brand/40"}`}>
                       ₹{amt >= 1000 ? `${amt / 1000}K` : amt}
                     </button>
                   ))}
@@ -131,18 +131,18 @@ export default function Simulator() {
         </div>
 
         {/* Live Preview */}
-        <div className="bg-surface border border-border rounded-lg p-4 flex items-center justify-between mb-5">
+        <div className="bg-surface border border-border rounded-lg p-5 flex items-center justify-between mb-6">
           <div>
-            <div className="text-sm font-medium text-ink">Best card annual reward</div>
-            <div className="text-xs text-ink-muted">Updates as you adjust</div>
+            <div className="text-base font-medium text-ink">Best card annual reward</div>
+            <div className="text-sm text-ink-muted">Updates as you adjust</div>
           </div>
-          <div className={`font-mono text-2xl font-bold ${liveReward > 0 ? "text-brand" : "text-ink-muted"}`}>
+          <div className={`font-mono text-3xl font-bold ${liveReward > 0 ? "text-brand" : "text-ink-muted"}`}>
             {formatINR(liveReward)}/yr
           </div>
         </div>
 
         <button onClick={runSimulation} disabled={loading}
-          className="w-full py-3.5 text-base font-semibold text-white bg-brand rounded-lg cursor-pointer hover:bg-brand-hover transition-colors disabled:opacity-60">
+          className="w-full py-4 text-lg font-semibold text-white bg-brand rounded-lg cursor-pointer hover:bg-brand-hover transition-colors disabled:opacity-60">
           {loading ? "Calculating..." : "Find My Best Cards →"}
         </button>
       </div>
