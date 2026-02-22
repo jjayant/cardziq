@@ -28,9 +28,9 @@ export const CARDS: CardWithRewards[] = [
     discontinued: false,
     created_at: "",
     updated_at: "",
-    rewards: { online: 0.033, food: 0.033, grocery: 0.033, fuel: 0.033, utilities: 0.033, upi: 0.033 },
+    rewards: { online: 0.033, food: 0.033, grocery: 0.033, fuel: 0, utilities: 0.033, upi: 0.033 },
     caps: {},
-    note: "3.3% unlimited on all categories — invite only",
+    note: "3.3% unlimited on all categories except fuel — invite only. No RPs earned on fuel transactions.",
   },
   {
     id: "hdfc-regalia-gold",
@@ -146,9 +146,9 @@ export const CARDS: CardWithRewards[] = [
     discontinued: false,
     created_at: "",
     updated_at: "",
-    rewards: { online: 0.05, food: 0.05, grocery: 0.05, fuel: 0.01, utilities: 0.01, upi: 0.01 },
+    rewards: { online: 0.05, food: 0.05, grocery: 0.05, fuel: 0, utilities: 0, upi: 0.01 },
     caps: { online: 5000, food: 5000, grocery: 5000 },
-    note: "5% on all online spends, 1% offline",
+    note: "5% on all online spends, 1% offline. Excludes: fuel, utilities, rent, wallet loads, insurance, jewellery, education.",
   },
   {
     id: "sbi-bpcl-octane",

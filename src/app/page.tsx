@@ -50,29 +50,39 @@ export default function Home() {
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                num: "01",
-                title: "Enter your spending",
-                desc: "Tell us roughly what you spend monthly across 6 India-specific categories — from Swiggy orders to UPI scan & pay at your local kirana.",
-              },
-              {
-                num: "02",
-                title: "We run the numbers",
-                desc: "Our engine calculates annual rewards across 32+ cards accounting for caps, category exclusions, milestone bonuses, and annual fee offsets.",
-              },
-              {
-                num: "03",
-                title: "Get your optimal combo",
-                desc: "See your top cards ranked by net annual reward — with a full per-category breakdown showing exactly where each rupee of cashback comes from.",
-              },
-            ].map((step) => (
-              <div key={step.num} className="bg-white border border-border rounded-xl p-6">
-                <div className="text-3xl font-bold text-brand/30 mb-3">{step.num}</div>
-                <h3 className="text-lg font-bold text-ink mb-2">{step.title}</h3>
-                <p className="text-base text-ink-muted leading-relaxed">{step.desc}</p>
+            {/* Step 1 */}
+            <div className="bg-white border border-border rounded-xl p-6">
+              <div className="w-11 h-11 rounded-lg bg-brand/10 flex items-center justify-center mb-4">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B6B4A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" />
+                  <path d="M6 8h.01M10 8h4" />
+                </svg>
               </div>
-            ))}
+              <h3 className="text-lg font-bold text-ink mb-2">Enter your spending</h3>
+              <p className="text-base text-ink-muted leading-relaxed">Tell us roughly what you spend monthly across 6 India-specific categories — from Swiggy orders to UPI scan &amp; pay at your local kirana.</p>
+            </div>
+
+            {/* Step 2 */}
+            <div className="bg-white border border-border rounded-xl p-6">
+              <div className="w-11 h-11 rounded-lg bg-brand/10 flex items-center justify-center mb-4">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B6B4A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 20V10" /><path d="M18 20V4" /><path d="M6 20v-4" />
+                </svg>
+              </div>
+              <h3 className="text-lg font-bold text-ink mb-2">We run the numbers</h3>
+              <p className="text-base text-ink-muted leading-relaxed">Our engine calculates annual rewards across 32+ cards accounting for caps, category exclusions, milestone bonuses, and annual fee offsets.</p>
+            </div>
+
+            {/* Step 3 */}
+            <div className="bg-white border border-border rounded-xl p-6">
+              <div className="w-11 h-11 rounded-lg bg-brand/10 flex items-center justify-center mb-4">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B6B4A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 11.08V12a10 10 0 11-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <h3 className="text-lg font-bold text-ink mb-2">Get your optimal combo</h3>
+              <p className="text-base text-ink-muted leading-relaxed">See your top cards ranked by net annual reward — with a full per-category breakdown showing exactly where each rupee of cashback comes from.</p>
+            </div>
           </div>
         </div>
       </section>

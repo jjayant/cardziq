@@ -48,7 +48,7 @@ export const CARD_DETAILS: Record<string, CardDetail> = Object.fromEntries(
         "Concierge service for travel, dining, and event bookings",
       ],
       exclusions: [
-        "Fuel transactions above ₹5,000",
+        "All fuel transactions (no reward points earned on fuel)",
         "Wallet loads (Paytm, Amazon Pay balance)",
         "Rent payments via third-party platforms",
         "EMI transactions",
@@ -102,11 +102,15 @@ export const CARD_DETAILS: Record<string, CardDetail> = Object.fromEntries(
         "Cashback auto-credited — no redemption needed",
       ],
       exclusions: [
-        "Fuel transactions",
-        "EMI transactions",
-        "Wallet loads",
+        "Fuel transactions (0% cashback)",
+        "Utility & bill payments (electricity, gas, water)",
+        "Insurance premium payments",
         "Rent payments",
-        "Government/utility payments on some platforms",
+        "Wallet loads (Paytm, PhonePe, Amazon Pay)",
+        "Jewellery purchases",
+        "Education fees",
+        "Railways & government services",
+        "EMI & FlexiPay transactions",
       ],
       pros: [
         "5% flat on ALL online spends — not limited to specific merchants",
