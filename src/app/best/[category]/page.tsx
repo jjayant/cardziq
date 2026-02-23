@@ -11,12 +11,15 @@ interface CategoryPage {
   title: string;
   h1: string;
   description: string;
-  category: SpendCategory | null;  // null = filter by reward_type instead
-  rewardType?: string;             // "cashback" | "points" etc.
+  category: SpendCategory | null;
+  rewardType?: string;
+  tier?: string;
+  bankSlug?: string;
   intro: string;
 }
 
 const CATEGORY_PAGES: CategoryPage[] = [
+  // === BY REWARD TYPE ===
   {
     slug: "cashback-cards",
     title: "Best Cashback Credit Cards India 2025 | CardzIQ",
@@ -36,20 +39,30 @@ const CATEGORY_PAGES: CategoryPage[] = [
     intro: "Reward points cards can deliver higher value than cashback — if you redeem smartly. The best points cards offer 3-5% effective value on travel redemptions. Here are the top picks ranked by actual point value.",
   },
   {
+    slug: "travel-miles-cards",
+    title: "Best Travel Miles Credit Cards India 2025 | CardzIQ",
+    h1: "Best Travel Miles Credit Cards in India",
+    description: "Compare the top travel miles credit cards in India. Earn air miles on every purchase, get free flights and hotel stays. Ranked by effective mile value.",
+    category: null,
+    rewardType: "miles",
+    intro: "Travel miles cards are the holy grail for frequent flyers — earn miles on everyday spending, redeem for business class flights worth 5-10x the point value. These are the best travel miles cards in India for 2025.",
+  },
+  // === BY SPEND CATEGORY ===
+  {
     slug: "online-shopping",
     title: "Best Credit Cards for Online Shopping India 2025 | CardzIQ",
     h1: "Best Credit Cards for Online Shopping in India",
-    description: "Compare the top credit cards for online shopping in India. Get up to 5% cashback on Amazon, Flipkart, Myntra and more. Data-driven rankings based on actual reward rates.",
+    description: "Compare the top credit cards for online shopping in India. Get up to 5% cashback on Amazon, Flipkart, Myntra and more.",
     category: "online",
-    intro: "Online shopping accounts for the largest share of credit card spending in India. The right card can earn you 3-5% back on every purchase across Amazon, Flipkart, Myntra, and other platforms. Here are the best cards ranked by their online shopping reward rate.",
+    intro: "Online shopping accounts for the largest share of credit card spending in India. The right card can earn you 3-5% back on every purchase across Amazon, Flipkart, Myntra, and other platforms.",
   },
   {
     slug: "food-delivery",
     title: "Best Credit Cards for Swiggy & Zomato India 2025 | CardzIQ",
     h1: "Best Credit Cards for Food Delivery in India",
-    description: "Find the best credit card for Swiggy, Zomato and food delivery orders. Up to 10% cashback on food orders. Ranked by actual reward rates.",
+    description: "Find the best credit card for Swiggy, Zomato and food delivery orders. Up to 10% cashback on food orders.",
     category: "food",
-    intro: "If you order food delivery more than twice a week, you could be earning ₹5,000-15,000/year in rewards. Specialized food delivery cards offer 5-10% cashback on Swiggy, Zomato, and restaurant orders. Here are the top picks.",
+    intro: "If you order food delivery more than twice a week, you could be earning ₹5,000-15,000/year in rewards. Specialized food delivery cards offer 5-10% cashback on Swiggy, Zomato, and restaurant orders.",
   },
   {
     slug: "groceries",
@@ -57,13 +70,13 @@ const CATEGORY_PAGES: CategoryPage[] = [
     h1: "Best Credit Cards for Groceries in India",
     description: "Compare credit cards offering the highest rewards on grocery shopping — BigBasket, Blinkit, Zepto, DMart and more.",
     category: "grocery",
-    intro: "Grocery spending is one of the most consistent monthly expenses. The right card earns you 2-5% back on every BigBasket, Blinkit, Zepto, and supermarket purchase. Here are the best cards for grocery shoppers.",
+    intro: "Grocery spending is one of the most consistent monthly expenses. The right card earns you 2-5% back on every BigBasket, Blinkit, Zepto, and supermarket purchase.",
   },
   {
     slug: "fuel",
     title: "Best Credit Cards for Fuel in India 2025 | CardzIQ",
     h1: "Best Credit Cards for Fuel & Petrol in India",
-    description: "Save on fuel surcharge and earn rewards at petrol pumps. Compare the best fuel credit cards in India with zero surcharge waiver.",
+    description: "Save on fuel surcharge and earn rewards at petrol pumps. Compare the best fuel credit cards in India.",
     category: "fuel",
     intro: "Fuel surcharge alone costs card users 1-2.5% per transaction. The best fuel cards waive this entirely and add reward points on top. If you spend ₹5,000+/month on fuel, the right card saves you ₹3,000-6,000/year.",
   },
@@ -71,17 +84,136 @@ const CATEGORY_PAGES: CategoryPage[] = [
     slug: "utility-bills",
     title: "Best Credit Cards for Utility Bill Payments India 2025 | CardzIQ",
     h1: "Best Credit Cards for Utility Bills in India",
-    description: "Earn cashback on electricity, mobile, broadband and utility bill payments. Compare the top cards for recurring bill payments.",
+    description: "Earn cashback on electricity, mobile, broadband and utility bill payments.",
     category: "utilities",
-    intro: "Most people pay ₹5,000-15,000/month in utility bills — electricity, mobile, broadband, gas. The right card turns this mandatory spending into real cashback. Here are the best cards for bill payments.",
+    intro: "Most people pay ₹5,000-15,000/month in utility bills — electricity, mobile, broadband, gas. The right card turns this mandatory spending into real cashback.",
   },
   {
     slug: "upi-payments",
     title: "Best Credit Cards for UPI Payments India 2025 | CardzIQ",
     h1: "Best Credit Cards for UPI & Scan-to-Pay in India",
-    description: "Find credit cards that earn rewards on UPI payments. RuPay credit cards on UPI — compare the best options for scan & pay.",
+    description: "Find credit cards that earn rewards on UPI payments. RuPay credit cards on UPI — compare the best options.",
     category: "upi",
-    intro: "With RuPay credit cards now working on UPI, you can earn rewards on everyday scan-and-pay transactions at local shops, kirana stores, and street vendors. This is a game-changer for daily spending rewards.",
+    intro: "With RuPay credit cards now working on UPI, you can earn rewards on everyday scan-and-pay transactions at local shops, kirana stores, and street vendors.",
+  },
+  // === BY CARD TYPE / TIER ===
+  {
+    slug: "lifetime-free",
+    title: "Best Lifetime Free Credit Cards India 2025 | CardzIQ",
+    h1: "Best Lifetime Free Credit Cards in India",
+    description: "Compare the best lifetime free credit cards in India with zero annual fee forever. No fee waivers needed.",
+    category: null,
+    tier: "free",
+    intro: "Lifetime free (LTF) cards charge zero annual fee forever — no minimum spend needed to waive fees. These are the best LTF credit cards in India, ranked by reward value.",
+  },
+  {
+    slug: "entry-level",
+    title: "Best Entry-Level Credit Cards India 2025 | CardzIQ",
+    h1: "Best Entry-Level Credit Cards in India",
+    description: "Compare the best beginner-friendly credit cards in India. Low income requirement, easy approval, decent rewards.",
+    category: null,
+    tier: "entry",
+    intro: "Just starting your credit card journey? Entry-level cards have low income requirements (₹3-6L), easy approval, and surprisingly good rewards. Here are the best starter cards in India.",
+  },
+  {
+    slug: "premium-cards",
+    title: "Best Premium Credit Cards India 2025 | CardzIQ",
+    h1: "Best Premium Credit Cards in India",
+    description: "Compare the top premium credit cards in India — lounge access, travel benefits, high reward rates. ₹15L+ income.",
+    category: null,
+    tier: "premium",
+    intro: "Premium cards offer the sweet spot of rewards — airport lounges, higher earn rates, and travel perks without the ₹10K+ annual fees of super-premium cards. Best for income ₹15-36L.",
+  },
+  {
+    slug: "super-premium-cards",
+    title: "Best Super Premium Credit Cards India 2025 | CardzIQ",
+    h1: "Best Super Premium Credit Cards in India",
+    description: "Compare India's top ultra-premium credit cards — Infinia, Diners Black, Centurion. For high-net-worth spenders.",
+    category: null,
+    tier: "super-premium",
+    intro: "Super-premium cards are for high spenders (₹36L+ income) who want the absolute best — unlimited lounge access, concierge services, golf, and reward rates that can offset even ₹10,000+ annual fees.",
+  },
+  {
+    slug: "no-annual-fee",
+    title: "Best No Annual Fee Credit Cards India 2025 | CardzIQ",
+    h1: "Best No Annual Fee Credit Cards in India",
+    description: "Credit cards with no annual fee or easy fee waivers. Zero cost to hold, decent rewards.",
+    category: null,
+    tier: "no-fee",
+    intro: "Don't want to pay annual fees? These cards are either lifetime free or have low spend-based fee waivers. You get solid rewards without the cost of holding the card.",
+  },
+  // === BY BANK ===
+  {
+    slug: "hdfc-bank",
+    title: "Best HDFC Bank Credit Cards 2025 | CardzIQ",
+    h1: "Best HDFC Bank Credit Cards",
+    description: "Compare all HDFC Bank credit cards — Infinia, Regalia, Millennia, Swiggy, Diners Club. Ranked by rewards.",
+    category: null,
+    bankSlug: "hdfc-bank",
+    intro: "HDFC Bank is India's largest credit card issuer with cards spanning every tier. From the entry-level Millennia to the ultra-premium Infinia Metal, here are all HDFC cards ranked by net reward value.",
+  },
+  {
+    slug: "sbi-card",
+    title: "Best SBI Credit Cards 2025 | CardzIQ",
+    h1: "Best SBI Credit Cards",
+    description: "Compare all SBI credit cards — Cashback, Elite, Prime, SimplyCLICK. Ranked by rewards and value.",
+    category: null,
+    bankSlug: "sbi-card",
+    intro: "SBI Card is one of India's largest card issuers with a range from the popular Cashback card to the premium Elite. Here are the best SBI cards ranked by actual reward value.",
+  },
+  {
+    slug: "icici-bank",
+    title: "Best ICICI Bank Credit Cards 2025 | CardzIQ",
+    h1: "Best ICICI Bank Credit Cards",
+    description: "Compare all ICICI Bank credit cards — Amazon Pay, Sapphiro, Emeralde, Coral. Ranked by rewards.",
+    category: null,
+    bankSlug: "icici-bank",
+    intro: "ICICI Bank offers some of India's most popular co-branded cards including the Amazon Pay card. Here are all ICICI cards ranked by net reward value for your spending pattern.",
+  },
+  {
+    slug: "axis-bank",
+    title: "Best Axis Bank Credit Cards 2025 | CardzIQ",
+    h1: "Best Axis Bank Credit Cards",
+    description: "Compare all Axis Bank credit cards — Ace, Atlas, Magnus, Flipkart. Ranked by rewards and value.",
+    category: null,
+    bankSlug: "axis-bank",
+    intro: "Axis Bank has a strong lineup from the popular Ace to the premium Atlas and Magnus. Here are all Axis cards ranked by net reward value after accounting for recent devaluations.",
+  },
+  {
+    slug: "idfc-first-bank",
+    title: "Best IDFC First Bank Credit Cards 2025 | CardzIQ",
+    h1: "Best IDFC First Bank Credit Cards",
+    description: "Compare all IDFC First Bank credit cards — Classic, Wealth, Select. Known for lifetime free and high rewards.",
+    category: null,
+    bankSlug: "idfc-first-bank",
+    intro: "IDFC First Bank disrupted the market with lifetime free cards offering premium-level rewards. Their Wealth and Select cards are popular for no-fee, high-reward strategies.",
+  },
+  {
+    slug: "american-express",
+    title: "Best American Express Credit Cards India 2025 | CardzIQ",
+    h1: "Best American Express Credit Cards in India",
+    description: "Compare all Amex India cards — MRCC, Platinum, Gold. Premium service, Membership Rewards points.",
+    category: null,
+    bankSlug: "american-express",
+    intro: "American Express is known for premium service and the powerful Membership Rewards ecosystem. Amex cards offer unique benefits but have limited acceptance in India. Here's how they stack up.",
+  },
+  {
+    slug: "kotak-mahindra",
+    title: "Best Kotak Mahindra Credit Cards 2025 | CardzIQ",
+    h1: "Best Kotak Mahindra Credit Cards",
+    description: "Compare all Kotak credit cards — 811, League Platinum, Privy League. Ranked by value.",
+    category: null,
+    bankSlug: "kotak-mahindra-bank",
+    intro: "Kotak Mahindra offers competitive cards across tiers, with the 811 Dream Different being popular among beginners. Here are all Kotak cards ranked by reward value.",
+  },
+  {
+    slug: "onecard",
+    title: "OneCard Credit Cards Review 2025 | CardzIQ",
+    h1: "OneCard Credit Cards",
+    description: "Review of OneCard Metal credit card — India's popular fintech card with 5x rewards and metal build.",
+    category: null,
+    bankSlug: "onecard",
+    intro: "OneCard disrupted the Indian credit card market with a sleek metal card, app-first experience, and competitive rewards. Here's how OneCard stacks up against traditional bank cards.",
   },
 ];
 
@@ -104,35 +236,85 @@ export default function BestCategoryPage({ params }: { params: { category: strin
   const page = CATEGORY_PAGES.find((p) => p.slug === params.category);
   if (!page) return <div>Not found</div>;
 
-  // Rank cards: either by spend category rate or by reward_type match
+  // === UNIFIED RANKING ===
   const ranked = (() => {
+    const base = CARDS.filter((c) => !c.discontinued);
+
+    // Helper: compute avg reward rate for a card
+    const avgRate = (c: typeof CARDS[0]) => {
+      const rates = Object.values(c.rewards || {}).filter((v): v is number => typeof v === "number" && v > 0);
+      return rates.length > 0 ? rates.reduce((a, b) => a + b, 0) / rates.length : 0;
+    };
+
+    // 1) By spend category
     if (page.category) {
-      // Rank by specific category reward rate
-      return CARDS
-        .filter((c) => !c.discontinued)
-        .map((c) => ({
-          card: c,
-          rate: c.rewards[page.category!] || 0,
-          detail: CARD_DETAILS[c.slug] || null,
-        }))
+      return base
+        .map((c) => ({ card: c, rate: c.rewards[page.category!] || 0, detail: CARD_DETAILS[c.slug] || null }))
         .filter((c) => c.rate > 0)
         .sort((a, b) => b.rate - a.rate)
-        .slice(0, 10);
-    } else {
-      // Rank by reward_type (cashback, points, etc.) — use avg of top rates
-      return CARDS
-        .filter((c) => !c.discontinued)
+        .slice(0, 15);
+    }
+
+    // 2) By reward type
+    if (page.rewardType) {
+      return base
         .map((c) => {
           const detail = CARD_DETAILS[c.slug] || null;
-          const matchesType = detail?.reward_type === page.rewardType;
-          const rates = Object.values(c.rewards || {}).filter((v): v is number => typeof v === "number" && v > 0);
-          const avgRate = rates.length > 0 ? rates.reduce((a, b) => a + b, 0) / rates.length : 0;
-          return { card: c, rate: avgRate, detail, matchesType };
+          // For "miles", also match points cards with travel focus
+          const matchesType = page.rewardType === "miles"
+            ? (detail?.reward_type === "miles" || (detail?.reward_type === "points" && (c.rewards.travel || 0) > 0.02))
+            : detail?.reward_type === page.rewardType;
+          return { card: c, rate: avgRate(c), detail, matchesType };
         })
         .filter((c) => c.matchesType && c.rate > 0)
         .sort((a, b) => b.rate - a.rate)
-        .slice(0, 10);
+        .slice(0, 15);
     }
+
+    // 3) By tier
+    if (page.tier) {
+      const tierFilter = (c: typeof CARDS[0]): boolean => {
+        switch (page.tier) {
+          case "free": return c.annual_fee === 0;
+          case "no-fee": return c.annual_fee === 0 || (c.annual_fee_waiver_spend ? c.annual_fee_waiver_spend <= 200000 : false);
+          case "entry": return c.tier === "entry" || c.tier === "mid";
+          case "premium": return c.tier === "premium";
+          case "super-premium": return c.tier === "super-premium";
+          default: return false;
+        }
+      };
+      return base
+        .filter(tierFilter)
+        .map((c) => ({ card: c, rate: avgRate(c), detail: CARD_DETAILS[c.slug] || null }))
+        .sort((a, b) => b.rate - a.rate)
+        .slice(0, 15);
+    }
+
+    // 4) By bank
+    if (page.bankSlug) {
+      const bankMap: Record<string, string> = {
+        "hdfc-bank": "HDFC Bank",
+        "sbi-card": "SBI Card",
+        "icici-bank": "ICICI Bank",
+        "axis-bank": "Axis Bank",
+        "idfc-first-bank": "IDFC First Bank",
+        "american-express": "American Express",
+        "kotak-mahindra-bank": "Kotak Mahindra Bank",
+        "onecard": "OneCard",
+        "hsbc-india": "HSBC India",
+        "au-small-finance": "AU Small Finance Bank",
+        "standard-chartered": "Standard Chartered",
+        "yes-bank": "Yes Bank",
+      };
+      const bankName = bankMap[page.bankSlug] || page.bankSlug;
+      return base
+        .filter((c) => c.bank_name === bankName)
+        .map((c) => ({ card: c, rate: avgRate(c), detail: CARD_DETAILS[c.slug] || null }))
+        .sort((a, b) => b.rate - a.rate)
+        .slice(0, 15);
+    }
+
+    return [];
   })();
 
   const rateLabel = page.category
