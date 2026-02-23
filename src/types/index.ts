@@ -179,6 +179,18 @@ export const SPEND_PRESETS: SpendPreset[] = [
     emoji: "✈️",
     spend: { online: 20000, food: 10000, grocery: 5000, fuel: 3000, utilities: 3000, upi: 4000, rent: 0, education: 0 },
   },
+  {
+    key: "high_spender",
+    label: "High Spender",
+    emoji: "💎",
+    spend: { online: 40000, food: 15000, grocery: 15000, fuel: 10000, utilities: 8000, upi: 10000, rent: 50000, education: 0 },
+  },
+  {
+    key: "saver",
+    label: "Saver",
+    emoji: "🪙",
+    spend: { online: 5000, food: 3000, grocery: 5000, fuel: 2000, utilities: 2000, upi: 3000, rent: 0, education: 0 },
+  },
 ];
 
 // ─── Simulation Results ──────────────────────────────────────

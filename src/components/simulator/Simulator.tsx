@@ -8,8 +8,9 @@ import {
   SPEND_PRESETS,
   SpendCategory,
 } from "@/types";
-import { simulateAllCards, quickBestCard, formatINR, formatINRFull } from "@/lib/simulator";
+import { simulateAllCards, simulateCard, quickBestCard, formatINR, formatINRFull } from "@/lib/simulator";
 import { CARD_DETAILS } from "@/data/card-details";
+import { CARDS } from "@/data/cards";
 
 type TabKey = "details" | "rewards" | "benefits" | "verdict" | "proscons";
 
@@ -40,7 +41,7 @@ export default function Simulator() {
   const [loading, setLoading] = useState(false);
 
   // Live comparison toast
-  const [prevBestCard, setPrevBestCard] = useState<string>("");
+  const prevBestRef = useRef<string>("");
   const [toast, setToast] = useState<string>("");
   const toastTimeout = useRef<NodeJS.Timeout | null>(null);
 
@@ -53,13 +54,13 @@ export default function Simulator() {
   // Toast: show when best card changes
   useEffect(() => {
     if (!liveBest) return;
-    if (prevBestCard && prevBestCard !== liveBest.name) {
+    if (prevBestRef.current && prevBestRef.current !== liveBest.name) {
       setToast(`↗ Now: ${liveBest.name}`);
       if (toastTimeout.current) clearTimeout(toastTimeout.current);
       toastTimeout.current = setTimeout(() => setToast(""), 3000);
     }
-    setPrevBestCard(liveBest.name);
-  }, [liveBest, prevBestCard]);
+    prevBestRef.current = liveBest.name;
+  }, [liveBest]);
 
   // Sticky CTA on mobile
   useEffect(() => {
@@ -418,14 +419,131 @@ export default function Simulator() {
           })}
         </div>
       ) : (
-        <div className="hidden lg:flex items-center justify-center min-h-[400px] rounded-xl border-2 border-dashed border-border">
-          <div className="text-center">
-            <div className="text-5xl mb-4 opacity-30">📊</div>
-            <p className="text-lg font-medium text-ink-muted">Your top cards appear here</p>
-            <p className="text-sm text-ink-light mt-1">Adjust your spending and click &quot;Find My Best Cards&quot;</p>
-          </div>
+        <div className="hidden lg:block space-y-5 mt-0">
+          <PresetRecommendations activePreset={activePreset} spend={spend} />
         </div>
       )}
+    </div>
+  );
+}
+
+// ─── Preset Recommendations (replaces empty right panel) ─────
+
+const PRESET_CARDS: Record<string, { cards: string[]; title: string; subtitle: string }> = {
+  student: {
+    title: "🎓 Top Picks for Students",
+    subtitle: "Low fees, good online & food rewards",
+    cards: ["scapia-federal", "idfc-first-wealth", "au-lit", "sbi-cashback", "onecard-metal"],
+  },
+  young_pro: {
+    title: "💼 Top Picks for Young Professionals",
+    subtitle: "Balance of rewards, travel perks & fees",
+    cards: ["axis-ace", "hdfc-swiggy", "idfc-first-wealth", "icici-amazon-pay", "sbi-cashback"],
+  },
+  family: {
+    title: "👨‍👩‍👧 Top Picks for Families",
+    subtitle: "High grocery, utility & overall rewards",
+    cards: ["hdfc-infinia-metal", "axis-ace", "icici-amazon-pay", "sbi-cashback", "idfc-first-wealth"],
+  },
+  traveler: {
+    title: "✈️ Top Picks for Travelers",
+    subtitle: "Miles, lounge access & travel perks",
+    cards: ["hdfc-infinia-metal", "scapia-federal", "axis-ace", "idfc-first-wealth", "icici-amazon-pay"],
+  },
+  high_spender: {
+    title: "💎 Top Picks for High Spenders",
+    subtitle: "Premium cards worth the annual fee",
+    cards: ["hdfc-infinia-metal", "axis-ace", "hdfc-swiggy", "icici-amazon-pay", "idfc-first-wealth"],
+  },
+  saver: {
+    title: "🪙 Top Picks for Savers",
+    subtitle: "Maximum cashback, zero annual fees",
+    cards: ["sbi-cashback", "idfc-first-wealth", "scapia-federal", "au-lit", "icici-amazon-pay"],
+  },
+};
+
+function PresetRecommendations({ activePreset, spend }: { activePreset: string; spend: Record<SpendCategory, number> }) {
+  const preset = PRESET_CARDS[activePreset] || PRESET_CARDS.family;
+  const cards = preset.cards
+    .map((slug) => {
+      const card = CARDS.find((c) => c.slug === slug);
+      if (!card) return null;
+      const detail = CARD_DETAILS[slug];
+      const result = simulateCard(card, spend);
+      return { card, detail, result };
+    })
+    .filter(Boolean) as Array<{ card: typeof CARDS[0]; detail: (typeof CARD_DETAILS)[string]; result: ReturnType<typeof simulateCard> }>;
+
+  return (
+    <div>
+      <div className="mb-5">
+        <h3 className="text-xl font-bold text-ink">{preset.title}</h3>
+        <p className="text-sm text-ink-muted mt-0.5">{preset.subtitle}</p>
+      </div>
+
+      <div className="space-y-3">
+        {cards.map((c, i) => (
+          <div key={c.card.slug} className="bg-white border border-border rounded-xl p-5 hover:shadow-sm transition-shadow">
+            <div className="flex items-start gap-4">
+              <div className="flex-shrink-0 w-8 h-8 bg-surface border border-border rounded-full flex items-center justify-center text-sm font-bold text-ink-muted">
+                {i + 1}
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div className="text-base font-semibold text-ink">{c.card.name}</div>
+                    <div className="text-sm text-ink-muted">{c.card.bank_name} · {c.card.network}</div>
+                  </div>
+                  <div className="text-right flex-shrink-0">
+                    <div className={`font-mono text-xl font-bold ${c.result.net_annual > 0 ? "text-brand" : "text-red-500"}`}>
+                      {formatINR(c.result.net_annual)}
+                    </div>
+                    <div className="text-xs text-ink-muted">per year</div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2 mt-3">
+                  <span className="text-xs py-1 px-2.5 rounded-full bg-surface border border-border text-ink-muted">
+                    {c.card.annual_fee === 0 ? "Lifetime Free" : `₹${(c.card.annual_fee / 1000).toFixed(c.card.annual_fee % 1000 === 0 ? 0 : 1)}K/yr`}
+                  </span>
+                  <span className="text-xs py-1 px-2.5 rounded-full bg-surface border border-border text-ink-muted">
+                    {c.result.effective_rate.toFixed(1)}% effective
+                  </span>
+                  {c.result.fee_waiver_eligible && (
+                    <span className="text-xs py-1 px-2.5 rounded-full bg-brand-light border border-brand/20 text-brand font-medium">✓ Fee waiver</span>
+                  )}
+                  {c.detail?.best_for?.[0] && (
+                    <span className="text-xs py-1 px-2.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700">
+                      {c.detail.best_for[0]}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex gap-3 mt-3">
+                  {c.detail?.apply_url && (
+                    <a href={c.detail.apply_url} target="_blank" rel="noopener noreferrer nofollow sponsored"
+                      className="text-xs font-semibold text-white bg-brand py-1.5 px-3.5 rounded-lg no-underline hover:bg-brand-hover transition-colors">
+                      Check Eligibility ↗
+                    </a>
+                  )}
+                  {c.detail && (
+                    <a href={`/cards/${c.card.slug}`}
+                      className="text-xs font-semibold text-brand border border-brand/30 py-1.5 px-3.5 rounded-lg no-underline hover:bg-brand-light transition-colors">
+                      Full Review
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-5 text-center">
+        <p className="text-sm text-ink-muted">
+          ← Adjust your spending for personalized results
+        </p>
+      </div>
     </div>
   );
 }
