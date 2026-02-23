@@ -30,8 +30,9 @@ export default function CardPage({ params }: PageProps) {
   const card = getCardDetail(params.slug);
   if (!card) notFound();
 
-  const topRate = Math.max(...Object.values(card.rewards || {}).map((v) => v || 0)) * 100;
-  const topCatEntry = Object.entries(card.rewards || {}).sort(([, a], [, b]) => (b || 0) - (a || 0))[0];
+  const rewardValues = Object.values(card.rewards || {}).map((v) => (v as number) || 0);
+  const topRate = (rewardValues.length > 0 ? Math.max(...rewardValues) : 0) * 100;
+  const topCatEntry = Object.entries(card.rewards || {}).sort(([, a], [, b]) => ((b as number) || 0) - ((a as number) || 0))[0];
   const topCatLabel = topCatEntry ? CATEGORY_META[topCatEntry[0] as keyof typeof CATEGORY_META]?.label || topCatEntry[0] : "";
 
   const jsonLd = {

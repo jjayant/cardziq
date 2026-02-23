@@ -110,9 +110,10 @@ export default function Simulator() {
   };
 
   return (
-    <div>
-      {/* Simulator Card */}
-      <div className="bg-white border border-border rounded-xl p-7 md:p-8 shadow-sm relative">
+    <div className="lg:grid lg:grid-cols-[minmax(0,480px)_1fr] lg:gap-10 lg:items-start">
+      {/* Left: Sticky Calculator */}
+      <div className="lg:sticky lg:top-6">
+        <div className="bg-white border border-border rounded-xl p-7 md:p-8 shadow-sm relative">
         <h3 className="text-2xl font-bold text-ink mb-1.5">Monthly Spend Calculator</h3>
         <p className="text-base text-ink-muted mb-6">Tell us what you spend — we&apos;ll find your best card.</p>
 
@@ -193,10 +194,11 @@ export default function Simulator() {
           </button>
         </div>
       )}
+      </div>{/* end sticky left column */}
 
-      {/* Results */}
-      {results && (
-        <div id="sim-results" className="mt-8 space-y-5">
+      {/* Right: Results */}
+      {results ? (
+        <div id="sim-results" className="space-y-5 mt-8 lg:mt-0">
           <div className="flex items-baseline justify-between">
             <h3 className="text-xl font-bold text-ink">{results.length} Cards Ranked</h3>
             <span className="text-sm text-ink-muted">Sorted by net annual rewards</span>
@@ -414,6 +416,14 @@ export default function Simulator() {
               </div>
             );
           })}
+        </div>
+      ) : (
+        <div className="hidden lg:flex items-center justify-center min-h-[400px] rounded-xl border-2 border-dashed border-border">
+          <div className="text-center">
+            <div className="text-5xl mb-4 opacity-30">📊</div>
+            <p className="text-lg font-medium text-ink-muted">Your top cards appear here</p>
+            <p className="text-sm text-ink-light mt-1">Adjust your spending and click &quot;Find My Best Cards&quot;</p>
+          </div>
         </div>
       )}
     </div>
