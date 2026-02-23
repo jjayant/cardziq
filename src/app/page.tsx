@@ -9,10 +9,11 @@ export default function Home() {
     <>
       <Navbar />
 
-      {/* Hero */}
+      {/* Hero — vertically centered text + sticky simulator */}
       <section className="bg-white py-20 md:py-24 px-6">
-        <div className="max-w-content mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-          <div className="pt-4">
+        <div className="max-w-content mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          {/* Left: centered text */}
+          <div>
             <h1 className="text-5xl md:text-6xl font-bold text-ink tracking-tight leading-[1.1] mb-6">
               Know exactly which card earns you the most.
             </h1>
@@ -35,10 +36,12 @@ export default function Home() {
                 <div className="text-base text-ink-muted">Users underoptimised</div>
               </div>
             </div>
-            <p className="text-sm text-ink-light mt-2">Data verified against official bank T&amp;Cs · Last updated: Feb 2026</p>
           </div>
 
-          <Simulator />
+          {/* Right: sticky simulator — stays visible while scrolling through results */}
+          <div className="lg:sticky lg:top-6 lg:self-start">
+            <Simulator />
+          </div>
         </div>
       </section>
 
@@ -60,7 +63,7 @@ export default function Home() {
                 </svg>
               </div>
               <h3 className="text-xl font-bold text-ink mb-3">Enter your spending</h3>
-              <p className="text-base text-ink-muted leading-relaxed">Tell us roughly what you spend monthly across 6 India-specific categories — from Swiggy orders to UPI scan &amp; pay at your local kirana.</p>
+              <p className="text-base text-ink-muted leading-relaxed">Tell us roughly what you spend monthly across 8 India-specific categories — from Swiggy orders to rent and education fees.</p>
             </div>
 
             {/* Step 2 */}
@@ -113,6 +116,9 @@ export default function Home() {
         <div className="max-w-content mx-auto">
           <div className="flex flex-col md:flex-row items-center justify-between gap-3 mb-5">
             <div className="text-xl font-bold text-ink">CardzIQ</div>
+            <div className="text-sm text-ink-light">
+              Data verified against official bank T&amp;Cs · Last updated: Feb 2026
+            </div>
             <div className="text-base text-ink-light">© 2026 CardzIQ. Built for India.</div>
           </div>
           <p className="text-sm text-ink-light text-center leading-relaxed max-w-[640px] mx-auto">
