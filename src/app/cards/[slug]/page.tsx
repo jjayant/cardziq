@@ -4,13 +4,12 @@ import { getCardDetail, getAllDetailSlugs } from "@/data/card-details";
 import { CATEGORY_META, CORE_CATEGORIES } from "@/types";
 import { formatINRFull } from "@/lib/simulator";
 import Navbar from "@/components/layout/Navbar";
+import CardImage from "@/components/cards/CardImage";
 import CardSimulator from "@/components/cards/CardSimulator";
 
 interface PageProps {
   params: { slug: string };
 }
-
-export const dynamic = "force-dynamic";
 
 export async function generateStaticParams() {
   return getAllDetailSlugs().map((slug) => ({ slug }));
@@ -66,12 +65,10 @@ export default function CardPage({ params }: PageProps) {
           {card.image_url && (
             <div className="mb-6 md:mb-0 md:flex-shrink-0">
               <div className="w-64 h-40 rounded-xl overflow-hidden bg-gradient-to-br from-gray-800 to-gray-900 shadow-lg flex items-center justify-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <CardImage
                   src={card.image_url}
                   alt={`${card.bank_name} ${card.name}`}
                   className="w-56 h-auto object-contain drop-shadow-lg"
-                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
               </div>
             </div>
@@ -224,7 +221,7 @@ export default function CardPage({ params }: PageProps) {
         {card.verdict && (
           <section className="mb-12">
             <h2 className="text-xl font-bold text-ink mb-4">Our Verdict</h2>
-            <div className="bg-brand-50 border border-brand/15 rounded-xl p-6">
+            <div className="bg-brand-light border border-brand/15 rounded-xl p-6">
               <p className="text-base text-ink-body leading-relaxed">{card.verdict}</p>
             </div>
           </section>
