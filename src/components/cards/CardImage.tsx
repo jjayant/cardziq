@@ -6,8 +6,12 @@ export default function CardImage({ src, alt, className }: { src: string; alt: s
     <img
       src={src}
       alt={alt}
-      className={className}
-      onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+      className={className || "w-full h-full object-contain"}
+      loading="lazy"
+      onError={(e) => {
+        const el = e.target as HTMLImageElement;
+        el.style.display = "none";
+      }}
     />
   );
 }

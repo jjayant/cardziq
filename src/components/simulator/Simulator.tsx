@@ -214,11 +214,11 @@ export default function Simulator() {
                   <div className="flex items-start gap-5">
                     <div className="flex-shrink-0 relative">
                       <div className="absolute -top-2 -left-2 w-7 h-7 bg-brand text-white rounded-full flex items-center justify-center text-xs font-bold z-10">{i + 1}</div>
-                      <div className="w-36 aspect-[1.586/1] rounded-lg bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden p-2">
+                      <div className="w-[120px] h-[76px] rounded-lg bg-gradient-to-br from-gray-50 to-gray-100 border border-gray-200 flex items-center justify-center overflow-hidden p-2">
                         {detail?.image_url && (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={detail.image_url} alt={r.card.name} className="max-w-full max-h-full object-contain"
-                            onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
+                            loading="lazy" onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
                         )}
                       </div>
                     </div>
