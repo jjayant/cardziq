@@ -7,8 +7,8 @@ const MEGA_MENU = {
     {
       title: "By Reward Type",
       links: [
-        { label: "Best Cashback Cards", href: "/best/online-shopping" },
-        { label: "Best Rewards Points", href: "/#cards" },
+        { label: "Best Cashback Cards", href: "/best/cashback-cards" },
+        { label: "Best Rewards Points", href: "/best/rewards-points-cards" },
         { label: "Best Travel Miles", href: "/#cards" },
         { label: "Best UPI Cards", href: "/best/upi-payments" },
         { label: "Best Fuel Cards", href: "/best/fuel" },

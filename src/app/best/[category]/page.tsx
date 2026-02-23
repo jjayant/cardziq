@@ -11,11 +11,30 @@ interface CategoryPage {
   title: string;
   h1: string;
   description: string;
-  category: SpendCategory;
+  category: SpendCategory | null;  // null = filter by reward_type instead
+  rewardType?: string;             // "cashback" | "points" etc.
   intro: string;
 }
 
 const CATEGORY_PAGES: CategoryPage[] = [
+  {
+    slug: "cashback-cards",
+    title: "Best Cashback Credit Cards India 2025 | CardzIQ",
+    h1: "Best Cashback Credit Cards in India",
+    description: "Compare the top cashback credit cards in India. Get up to 5% cashback on all your spending. Data-driven rankings based on actual reward rates.",
+    category: null,
+    rewardType: "cashback",
+    intro: "Cashback cards give you real money back — no points to decode, no transfer partners to juggle. If you want simple, transparent rewards, these are the best cashback credit cards in India ranked by effective return rate.",
+  },
+  {
+    slug: "rewards-points-cards",
+    title: "Best Rewards Points Credit Cards India 2025 | CardzIQ",
+    h1: "Best Rewards Points Credit Cards in India",
+    description: "Compare the top reward point credit cards in India. Earn points redeemable for travel, shopping, and more. Ranked by actual point value.",
+    category: null,
+    rewardType: "points",
+    intro: "Reward points cards can deliver higher value than cashback — if you redeem smartly. The best points cards offer 3-5% effective value on travel redemptions. Here are the top picks ranked by actual point value.",
+  },
   {
     slug: "online-shopping",
     title: "Best Credit Cards for Online Shopping India 2025 | CardzIQ",
@@ -85,17 +104,40 @@ export default function BestCategoryPage({ params }: { params: { category: strin
   const page = CATEGORY_PAGES.find((p) => p.slug === params.category);
   if (!page) return <div>Not found</div>;
 
-  // Rank all cards by this category&apos;s reward rate
-  const ranked = CARDS
-    .filter((c) => !c.discontinued)
-    .map((c) => ({
-      card: c,
-      rate: c.rewards[page.category] || 0,
-      detail: CARD_DETAILS[c.slug] || null,
-    }))
-    .filter((c) => c.rate > 0)
-    .sort((a, b) => b.rate - a.rate)
-    .slice(0, 10);
+  // Rank cards: either by spend category rate or by reward_type match
+  const ranked = (() => {
+    if (page.category) {
+      // Rank by specific category reward rate
+      return CARDS
+        .filter((c) => !c.discontinued)
+        .map((c) => ({
+          card: c,
+          rate: c.rewards[page.category!] || 0,
+          detail: CARD_DETAILS[c.slug] || null,
+        }))
+        .filter((c) => c.rate > 0)
+        .sort((a, b) => b.rate - a.rate)
+        .slice(0, 10);
+    } else {
+      // Rank by reward_type (cashback, points, etc.) — use avg of top rates
+      return CARDS
+        .filter((c) => !c.discontinued)
+        .map((c) => {
+          const detail = CARD_DETAILS[c.slug] || null;
+          const matchesType = detail?.reward_type === page.rewardType;
+          const rates = Object.values(c.rewards || {}).filter((v): v is number => typeof v === "number" && v > 0);
+          const avgRate = rates.length > 0 ? rates.reduce((a, b) => a + b, 0) / rates.length : 0;
+          return { card: c, rate: avgRate, detail, matchesType };
+        })
+        .filter((c) => c.matchesType && c.rate > 0)
+        .sort((a, b) => b.rate - a.rate)
+        .slice(0, 10);
+    }
+  })();
+
+  const rateLabel = page.category
+    ? CATEGORY_META[page.category].label + " rate"
+    : "Avg. reward rate";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -120,7 +162,7 @@ export default function BestCategoryPage({ params }: { params: { category: strin
         <nav className="text-sm text-ink-muted mb-6">
           <Link href="/" className="hover:text-brand no-underline text-ink-muted">Home</Link>
           <span className="mx-2">›</span>
-          <span className="text-ink">Best for {CATEGORY_META[page.category].label}</span>
+          <span className="text-ink">{page.h1.replace("Best Credit Cards for ", "Best for ")}</span>
         </nav>
 
         <h1 className="text-3xl md:text-4xl font-bold text-ink tracking-tight mb-3">{page.h1}</h1>
@@ -149,7 +191,7 @@ export default function BestCategoryPage({ params }: { params: { category: strin
                     </div>
                     <div className="text-right">
                       <div className="text-2xl font-bold text-brand font-mono">{(r.rate * 100).toFixed(r.rate * 100 % 1 === 0 ? 0 : 1)}%</div>
-                      <div className="text-xs text-ink-muted">{CATEGORY_META[page.category].label} rate</div>
+                      <div className="text-xs text-ink-muted">{rateLabel}</div>
                     </div>
                   </div>
 
@@ -158,9 +200,9 @@ export default function BestCategoryPage({ params }: { params: { category: strin
                     <span className="text-ink-muted">
                       Fee: <strong className="text-ink">{r.card.annual_fee === 0 ? "Free" : formatINRFull(r.card.annual_fee)}</strong>
                     </span>
-                    {r.card.caps[page.category] && (
+                    {page.category && r.card.caps[page.category] && (
                       <span className="text-ink-muted">
-                        Cap: <strong className="text-ink">{formatINRFull(r.card.caps[page.category])}/mo</strong>
+                        Cap: <strong className="text-ink">{formatINRFull(r.card.caps[page.category!])}/mo</strong>
                       </span>
                     )}
                     {r.card.annual_fee_waiver_spend && (
@@ -177,13 +219,13 @@ export default function BestCategoryPage({ params }: { params: { category: strin
                   {/* Actions */}
                   <div className="flex gap-3 mt-3">
                     {r.detail?.apply_url && (
-                      <a href={r.detail.apply_url} target="_blank" rel="noopener noreferrer nofollow"
+                      <a href={r.detail.apply_url} target="_blank" rel="noopener noreferrer nofollow sponsored"
                         className="text-sm font-semibold text-white bg-brand py-2 px-4 rounded-lg no-underline hover:bg-brand-hover transition-colors">
-                        Apply Now ↗
+                        Check Eligibility ↗
                       </a>
                     )}
                     <Link href={`/cards/${r.card.slug}`}
-                      className="text-sm font-semibold text-brand border border-brand py-2 px-4 rounded-lg no-underline hover:bg-brand-50 transition-colors">
+                      className="text-sm font-semibold text-brand border border-brand py-2 px-4 rounded-lg no-underline hover:bg-brand-light transition-colors">
                       Full Review →
                     </Link>
                   </div>
