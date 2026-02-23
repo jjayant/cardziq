@@ -90,7 +90,7 @@ export default function CardPage({ params }: PageProps) {
               <a
                 href={card.apply_url}
                 target="_blank"
-                rel="noopener noreferrer nofollow"
+                rel="noopener noreferrer nofollow sponsored"
                 className="inline-flex items-center gap-2 py-3 px-6 bg-brand text-white font-semibold rounded-lg text-base no-underline hover:bg-brand-hover transition-colors shadow-sm"
               >
                 Apply Now
@@ -260,7 +260,7 @@ export default function CardPage({ params }: PageProps) {
             <a
               href={card.apply_url}
               target="_blank"
-              rel="noopener noreferrer nofollow"
+              rel="noopener noreferrer nofollow sponsored"
               className="py-2.5 px-6 bg-brand text-white font-semibold rounded-lg text-sm no-underline hover:bg-brand-hover transition-colors"
             >
               Apply Now →

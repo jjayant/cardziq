@@ -107,6 +107,8 @@ export const CORE_CATEGORIES: SpendCategory[] = [
   "fuel",
   "utilities",
   "upi",
+  "rent",
+  "education",
 ];
 
 export const CATEGORY_META: Record<
@@ -139,6 +141,8 @@ export const DEFAULT_SPEND: Partial<SpendProfile> = {
   fuel: 5000,
   utilities: 4000,
   upi: 6000,
+  rent: 0,
+  education: 0,
 };
 
 // ─── Presets ─────────────────────────────────────────────────
@@ -155,25 +159,25 @@ export const SPEND_PRESETS: SpendPreset[] = [
     key: "student",
     label: "Student",
     emoji: "🎓",
-    spend: { online: 5000, food: 4000, grocery: 2000, fuel: 0, utilities: 1500, upi: 3000 },
+    spend: { online: 5000, food: 4000, grocery: 2000, fuel: 0, utilities: 1500, upi: 3000, rent: 0, education: 5000 },
   },
   {
     key: "young_pro",
     label: "Young Pro",
     emoji: "💼",
-    spend: { online: 15000, food: 8000, grocery: 6000, fuel: 5000, utilities: 3000, upi: 5000 },
+    spend: { online: 15000, food: 8000, grocery: 6000, fuel: 5000, utilities: 3000, upi: 5000, rent: 15000, education: 0 },
   },
   {
     key: "family",
     label: "Family",
     emoji: "👨‍👩‍👧",
-    spend: { online: 15000, food: 8000, grocery: 10000, fuel: 5000, utilities: 4000, upi: 6000 },
+    spend: { online: 15000, food: 8000, grocery: 10000, fuel: 5000, utilities: 4000, upi: 6000, rent: 25000, education: 10000 },
   },
   {
     key: "traveler",
     label: "Traveler",
     emoji: "✈️",
-    spend: { online: 20000, food: 10000, grocery: 5000, fuel: 3000, utilities: 3000, upi: 4000 },
+    spend: { online: 20000, food: 10000, grocery: 5000, fuel: 3000, utilities: 3000, upi: 4000, rent: 0, education: 0 },
   },
 ];
 

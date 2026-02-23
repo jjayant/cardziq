@@ -35,17 +35,27 @@ export default function WaitlistForm() {
 
   return (
     <section className="bg-surface border-t border-border py-20 px-6" id="waitlist">
-      <div className="max-w-[540px] mx-auto text-center">
-        <p className="text-xs font-semibold tracking-widest uppercase text-brand mb-3">Early Access</p>
+      <div className="max-w-[580px] mx-auto text-center">
+        <p className="text-sm font-semibold tracking-widest uppercase text-brand mb-3">Early Access</p>
         <h2 className="text-3xl md:text-4xl font-bold text-ink mb-3 tracking-tight">
-          Be first to know when CardzIQ launches.
+          Get the 2025 Devaluation Cheat Sheet — free.
         </h2>
-        <p className="text-base text-ink-muted mb-8">
-          Join 200+ people already on the waitlist. Free tier at launch — no credit card required.
+        <p className="text-lg text-ink-muted mb-4">
+          Join the waitlist and we&apos;ll instantly send you our breakdown of every major credit card devaluation this year — what changed, how much you lost, and what to switch to.
         </p>
 
+        {/* Social proof ticker */}
+        <div className="flex items-center justify-center gap-4 mb-8 text-sm text-ink-muted">
+          <span className="flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
+            200+ people on the waitlist
+          </span>
+          <span>·</span>
+          <span>1,400+ cards compared this month</span>
+        </div>
+
         {!submitted ? (
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-[440px] mx-auto">
+          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-[480px] mx-auto">
             <input
               type="email"
               value={email}
@@ -53,15 +63,15 @@ export default function WaitlistForm() {
               placeholder="you@email.com"
               required
               disabled={loading}
-              className="flex-1 py-3 px-4 border border-border rounded-lg bg-white text-base text-ink placeholder:text-ink-light focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/20 transition-all"
+              className="flex-1 py-3.5 px-4 border border-border rounded-lg bg-white text-base text-ink placeholder:text-ink-light focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/20 transition-all"
               aria-label="Email address for waitlist"
             />
             <button
               type="submit"
               disabled={loading}
-              className="py-3 px-6 bg-brand text-white border-none rounded-lg text-base font-semibold cursor-pointer whitespace-nowrap hover:bg-brand-hover transition-colors disabled:opacity-60"
+              className="py-3.5 px-6 bg-brand text-white border-none rounded-lg text-base font-semibold cursor-pointer whitespace-nowrap hover:bg-brand-hover transition-colors disabled:opacity-60"
             >
-              {loading ? "Joining..." : "Join Waitlist →"}
+              {loading ? "Joining..." : "Get Free Cheat Sheet →"}
             </button>
           </form>
         ) : (
@@ -70,7 +80,7 @@ export default function WaitlistForm() {
               ✓ You&apos;re on the list
             </div>
             <p className="text-sm text-ink-muted">
-              We&apos;ll email {email} when CardzIQ launches.
+              Check {email} for your 2025 Devaluation Cheat Sheet. We&apos;ll email you when CardzIQ fully launches.
             </p>
           </div>
         )}

@@ -35,6 +35,7 @@ export default function Home() {
                 <div className="text-base text-ink-muted">Users underoptimised</div>
               </div>
             </div>
+            <p className="text-sm text-ink-light mt-2">Data verified against official bank T&amp;Cs · Last updated: Feb 2026</p>
           </div>
 
           <Simulator />

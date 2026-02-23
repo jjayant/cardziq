@@ -88,6 +88,17 @@ export function quickBestReward(
   return results.length > 0 ? results[0].net_annual : 0;
 }
 
+export function quickBestCard(
+  monthlySpend: Partial<Record<SpendCategory, number>>
+): { name: string; reward: number } | null {
+  const results = simulateAllCards(monthlySpend, 1);
+  if (results.length === 0) return null;
+  return {
+    name: `${results[0].card.bank_name} ${results[0].card.name}`,
+    reward: results[0].net_annual,
+  };
+}
+
 /**
  * Format currency in Indian notation
  */

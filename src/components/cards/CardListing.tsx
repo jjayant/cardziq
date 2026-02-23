@@ -41,9 +41,15 @@ export default function CardListing() {
                       <a href={`/cards/${slug}`} className="text-xl font-bold text-ink hover:text-brand transition-colors no-underline">
                         {card.bank_name} {card.name}
                       </a>
-                      <div className="flex gap-2 mt-1.5">
+                      <div className="flex flex-wrap gap-2 mt-2">
                         <span className="text-sm font-medium py-0.5 px-2.5 rounded bg-surface border border-border text-ink-muted">{card.network}</span>
                         <span className="text-sm font-medium py-0.5 px-2.5 rounded bg-surface border border-border text-ink-muted capitalize">{card.tier.replace("-", " ")}</span>
+                        {card.annual_fee === 0 && (
+                          <span className="text-xs font-semibold py-0.5 px-2.5 rounded bg-brand-light border border-brand/20 text-brand">Lifetime Free</span>
+                        )}
+                        {card.best_for?.slice(0, 2).map((tag, i) => (
+                          <span key={i} className="text-xs font-medium py-0.5 px-2.5 rounded bg-amber-50 border border-amber-200 text-amber-700">{tag}</span>
+                        ))}
                       </div>
                     </div>
 
@@ -92,17 +98,17 @@ export default function CardListing() {
                   <a
                     href={card.apply_url}
                     target="_blank"
-                    rel="noopener noreferrer nofollow"
+                    rel="noopener noreferrer nofollow sponsored"
                     className="flex-1 py-2.5 bg-brand text-white font-semibold text-sm text-center rounded-lg no-underline hover:bg-brand-hover transition-colors"
                   >
-                    APPLY NOW ↗
+                    Check Eligibility ↗
                   </a>
                 )}
                 <a
                   href={`/cards/${slug}`}
                   className="flex-1 py-2.5 bg-white border border-border text-ink font-semibold text-sm text-center rounded-lg no-underline hover:bg-surface transition-colors"
                 >
-                  LEARN MORE
+                  Full Review
                 </a>
               </div>
             </div>
