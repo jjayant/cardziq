@@ -359,8 +359,24 @@ export default function BestCategoryPage({ params }: { params: { category: strin
           {ranked.map((r, i) => (
             <div key={r.card.id} className="bg-white border border-border rounded-xl p-5 hover:shadow-sm transition-shadow">
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center text-lg font-bold">
-                  {i + 1}
+                {/* Card Image with Rank Badge */}
+                <div className="flex-shrink-0 relative">
+                  <div className="absolute -top-2 -left-2 w-7 h-7 bg-brand text-white rounded-full flex items-center justify-center text-xs font-bold z-10">
+                    {i + 1}
+                  </div>
+                  <div className="w-[120px] h-[76px] rounded-lg overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 border border-gray-200 flex items-center justify-center p-2">
+                    {r.detail?.image_url ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={r.detail.image_url}
+                        alt={`${r.card.bank_name} ${r.card.name}`}
+                        className="max-w-full max-h-full object-contain"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span className="text-2xl font-bold text-ink-light">{r.card.bank_name.charAt(0)}</span>
+                    )}
+                  </div>
                 </div>
 
                 <div className="flex-1 min-w-0">
@@ -377,6 +393,11 @@ export default function BestCategoryPage({ params }: { params: { category: strin
                     </div>
                   </div>
 
+                  {/* Tagline */}
+                  {r.detail?.tagline && (
+                    <p className="text-sm text-ink-muted mt-1.5 italic">{r.detail.tagline}</p>
+                  )}
+
                   {/* Quick stats */}
                   <div className="flex flex-wrap gap-4 mt-3 text-sm">
                     <span className="text-ink-muted">
@@ -392,7 +413,21 @@ export default function BestCategoryPage({ params }: { params: { category: strin
                         Waiver: <strong className="text-ink">{formatINRFull(r.card.annual_fee_waiver_spend)}</strong>
                       </span>
                     )}
+                    {r.detail?.reward_type && (
+                      <span className="text-ink-muted">
+                        Type: <strong className="text-ink capitalize">{r.detail.reward_type}</strong>
+                      </span>
+                    )}
                   </div>
+
+                  {/* Best For Tags */}
+                  {r.detail?.best_for && r.detail.best_for.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mt-3">
+                      {r.detail.best_for.slice(0, 2).map((tag, j) => (
+                        <span key={j} className="text-xs py-1 px-2.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700">{tag}</span>
+                      ))}
+                    </div>
+                  )}
 
                   {r.card.note && (
                     <p className="text-sm text-ink-muted mt-2 italic">{r.card.note}</p>
