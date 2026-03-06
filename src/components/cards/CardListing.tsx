@@ -23,12 +23,12 @@ export default function CardListing() {
               <div className="md:flex md:gap-6">
                 {/* Card Image */}
                 <div className="flex-shrink-0 mb-4 md:mb-0">
-                  <div className="w-[140px] h-[88px] rounded-lg overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 border border-gray-200 flex items-center justify-center p-2.5">
+                  <div className="w-[140px] h-[88px] rounded-lg overflow-hidden bg-white border border-gray-200">
                     {card.image_url && (
                       <CardImage
                         src={card.image_url}
                         alt={`${card.bank_name} ${card.name}`}
-                        className="max-w-full max-h-full object-contain"
+                        className="w-full h-full object-cover"
                       />
                     )}
                   </div>

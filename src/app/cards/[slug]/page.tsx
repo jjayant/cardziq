@@ -64,11 +64,11 @@ export default function CardPage({ params }: PageProps) {
           {/* Card Image */}
           {card.image_url && (
             <div className="mb-6 md:mb-0 md:flex-shrink-0">
-              <div className="w-[220px] h-[140px] rounded-xl overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 border border-gray-200 shadow-sm flex items-center justify-center p-4">
+              <div className="w-[220px] h-[140px] rounded-xl overflow-hidden bg-white border border-gray-200 shadow-sm">
                 <CardImage
                   src={card.image_url}
                   alt={`${card.bank_name} ${card.name}`}
-                  className="max-w-full max-h-full object-contain"
+                  className="w-full h-full object-cover"
                 />
               </div>
             </div>

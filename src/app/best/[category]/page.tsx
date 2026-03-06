@@ -364,13 +364,13 @@ export default function BestCategoryPage({ params }: { params: { category: strin
                   <div className="absolute -top-2 -left-2 w-7 h-7 bg-brand text-white rounded-full flex items-center justify-center text-xs font-bold z-10">
                     {i + 1}
                   </div>
-                  <div className="w-[120px] h-[76px] rounded-lg overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 border border-gray-200 flex items-center justify-center p-2">
+                  <div className="w-[120px] h-[76px] rounded-lg overflow-hidden bg-white border border-gray-200">
                     {r.detail?.image_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={r.detail.image_url}
                         alt={`${r.card.bank_name} ${r.card.name}`}
-                        className="max-w-full max-h-full object-contain"
+                        className="w-full h-full object-cover"
                         loading="lazy"
                       />
                     ) : (
